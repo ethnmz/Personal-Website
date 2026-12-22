@@ -23,6 +23,87 @@ body.dark {
   --status-bg: #2c2823;
 }
 
+/* --- SEASONS: the browns above, each leaning very slightly toward the season's color --- */
+html.season-winter {
+  --bg-color: #d6d4d1;
+  --box-bg: #e3e1de;
+  --border-color: #b0adaa;
+  --text-color: #433e3c;
+  --link-color: #6a5c57;
+  --select-bg: #d1cfcc;
+  --status-bg: #e7e5e2;
+}
+
+html.season-winter body.dark {
+  --bg-color: #1d1c1b;
+  --box-bg: #252422;
+  --border-color: #45423f;
+  --text-color: #d1cec9;
+  --link-color: #b4a191;
+  --select-bg: #2f2e2c;
+  --status-bg: #292826;
+}
+
+html.season-spring {
+  --bg-color: #d8d7cb;
+  --box-bg: #e5e3d9;
+  --border-color: #b1b0a5;
+  --text-color: #454235;
+  --link-color: #706644;
+  --select-bg: #d3d1c7;
+  --status-bg: #e9e7dd;
+}
+
+html.season-spring body.dark {
+  --bg-color: #1d1d1a;
+  --box-bg: #26251f;
+  --border-color: #46453a;
+  --text-color: #d3d2c2;
+  --link-color: #c0b56c;
+  --select-bg: #313028;
+  --status-bg: #2a2923;
+}
+
+html.season-summer {
+  --bg-color: #ddd7ca;
+  --box-bg: #e8e3d9;
+  --border-color: #b5b0a5;
+  --text-color: #4b4234;
+  --link-color: #7f6642;
+  --select-bg: #d6d1c7;
+  --status-bg: #ece7dd;
+}
+
+html.season-summer body.dark {
+  --bg-color: #1e1d1a;
+  --box-bg: #28251f;
+  --border-color: #4a453a;
+  --text-color: #d9d2c1;
+  --link-color: #dcb569;
+  --select-bg: #333028;
+  --status-bg: #2c2923;
+}
+
+html.season-fall {
+  --bg-color: #ddd2ca;
+  --box-bg: #e9e0d8;
+  --border-color: #b6aca4;
+  --text-color: #4c3d33;
+  --link-color: #815840;
+  --select-bg: #d7cec6;
+  --status-bg: #ede4dc;
+}
+
+html.season-fall body.dark {
+  --bg-color: #1e1c1a;
+  --box-bg: #29231e;
+  --border-color: #4b4139;
+  --text-color: #daccc0;
+  --link-color: #e29963;
+  --select-bg: #342d27;
+  --status-bg: #2d2722;
+}
+
 /* --- RESET & BASIC SETUP --- */
 body {
   background-color: var(--bg-color);

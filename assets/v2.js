@@ -10,7 +10,6 @@
   function isNight() { return document.body.classList.contains('dark'); }
   function musicPlaying() { return !!document.querySelector('.np-disc.playing'); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
   /* ---------- color, randomness, bitmaps ---------- */
 
@@ -36,19 +35,6 @@
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
-  }
-
-  function mix(a, b, t) {
-    var c = [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); });
-    c.css = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
-    return c;
-  }
-
-  // a stable 0..1 value for a grid cell, so patterns don't shimmer between redraws
-  function hash2(a, b) {
-    var n = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) | 0;
-    n = Math.imul(n ^ (n >>> 13), 1274126177);
-    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
   }
 
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -92,14 +78,6 @@
     for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) put(x + i, y + j, c);
   }
 
-  function disc(put, cx, cy, r, c) {
-    for (var dy = -r; dy <= r; dy++) {
-      for (var dx = -r; dx <= r; dx++) {
-        if (dx * dx + dy * dy <= r * r + r * 0.8) put(cx + dx, cy + dy, c);
-      }
-    }
-  }
-
   function halo(put, cx, cy, r0, r1, c, minY) {
     for (var dy = -r1; dy <= r1; dy++) {
       for (var dx = -r1; dx <= r1; dx++) {
@@ -108,14 +86,6 @@
         var t = 1 - (d - r0) / (r1 - r0);
         if (t * 0.9 > dither(cx + dx, cy + dy)) put(cx + dx, cy + dy, c);
       }
-    }
-  }
-
-  function vgrad(put, x0, x1, y0, y1, stops) {
-    var n = stops.length - 1, span = Math.max(1, y1 - y0);
-    for (var y = y0; y < y1; y++) {
-      var t = (y - y0) / span * n, b = Math.min(n - 1, Math.floor(t)), f = t - b;
-      for (var x = x0; x < x1; x++) put(x, y, f > dither(x, y) ? stops[b + 1] : stops[b]);
     }
   }
 
@@ -132,103 +102,6 @@
     }
   }
 
-  function ridge(n, r, rough) {
-    var size = 1;
-    while (size < n) size <<= 1;
-    var a = new Array(size + 1);
-    a[0] = r() - 0.5;
-    a[size] = r() - 0.5;
-    var amp = 1;
-    for (var step = size; step > 1; step >>= 1) {
-      var half = step >> 1;
-      for (var i = half; i < size; i += step) a[i] = (a[i - half] + a[i + half]) / 2 + (r() - 0.5) * amp;
-      amp *= rough;
-    }
-    return a.slice(0, n);
-  }
-
-  function normalize(a) {
-    var lo = Infinity, hi = -Infinity;
-    a.forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; });
-    var span = hi - lo || 1;
-    return a.map(function (v) { return (v - lo) / span; });
-  }
-
-  function smooth(a, k) {
-    return a.map(function (_, i) {
-      var s = 0, c = 0;
-      for (var j = i - k; j <= i + k; j++) if (j >= 0 && j < a.length) { s += a[j]; c++; }
-      return s / c;
-    });
-  }
-
-  function pine(put, x, base, h, lit, shade, trunk) {
-    var top = base - h;
-    for (var i = 0; i < h - 1; i++) {
-      var hw = Math.floor(i * 0.55);
-      if (i >= 4 && i % 3 === 0) hw -= 1;
-      for (var dx = -hw; dx <= hw; dx++) put(x + dx, top + i, dx <= 0 ? lit : shade);
-    }
-    put(x, base - 1, trunk || shade);
-  }
-
-  function roundTree(put, x, base, r, cols, trunk, rnd) {
-    var th = Math.max(2, Math.round(r * 0.8));
-    for (var i = 0; i < th; i++) put(x, base - 1 - i, trunk);
-    var cy = base - th - r;
-    for (var dy = -r; dy <= r; dy++) {
-      for (var dx = -r - 1; dx <= r + 1; dx++) {
-        if ((dx * dx) / ((r + 1) * (r + 1)) + (dy * dy) / (r * r) > 1) continue;
-        var c = cols[1];
-        if (dx + dy < -r * 0.45) c = cols[0];
-        else if (dx + dy > r * 0.55) c = cols[2];
-        if (rnd && rnd() < 0.09) c = cols[rnd() < 0.5 ? 0 : 2];
-        put(x + dx, cy + dy, c);
-      }
-    }
-  }
-
-  function makeStars(r, w, h, n) {
-    var out = [];
-    for (var i = 0; i < n; i++) {
-      out.push({ x: Math.floor(r() * w), y: Math.floor(r() * h), b: r() < 0.18 ? 0 : r() < 0.55 ? 1 : 2 });
-    }
-    return out;
-  }
-
-  function twinkle(put, list, f, P, count) {
-    if (!list.length) return;
-    for (var i = 0; i < count; i++) {
-      var s = list[(f * 7 + i * 131) % list.length];
-      put(s.x, s.y, (f + i) % 3 === 0 ? P.star[2] : P.star[0]);
-    }
-  }
-
-  function cloudCanvas(r, P, size) {
-    var w = Math.round(size * (1.8 + r())), h = Math.round(size * 0.75) + 1;
-    var mask = new Uint8Array(w * h), base = h - 1, blobs = 3 + Math.floor(r() * 3);
-    for (var i = 0; i < blobs; i++) {
-      var rad = Math.max(2, Math.round(size * (0.28 + r() * 0.22)));
-      var cx = rad + Math.floor(r() * Math.max(1, w - 2 * rad)), cy = base - Math.floor(rad * 0.6);
-      for (var dy = -rad; dy <= rad; dy++) {
-        for (var dx = -rad; dx <= rad; dx++) {
-          var x = cx + dx, y = cy + dy;
-          if (y > base || y < 0 || x < 0 || x >= w || dx * dx + dy * dy > rad * rad + rad * 0.6) continue;
-          mask[y * w + x] = 1;
-        }
-      }
-    }
-    var bmp = new Bitmap(w, h), put = bmp.painter();
-    for (var yy = 0; yy < h; yy++) {
-      for (var xx = 0; xx < w; xx++) {
-        if (!mask[yy * w + xx]) continue;
-        var top = yy === 0 || !mask[(yy - 1) * w + xx];
-        put(xx, yy, yy >= base - 1 ? P.cloudShade : top ? P.cloudLit : P.cloud);
-      }
-    }
-    return bmp.canvas();
-  }
-
   /* ---------- the moon (real phase) ---------- */
 
   var SYNODIC = 29.530588853;
@@ -239,27 +112,6 @@
     var p = (days % SYNODIC) / SYNODIC;
     return p < 0 ? p + 1 : p;
   }
-  function illumination(p) { return (1 - Math.cos(2 * Math.PI * p)) / 2; }
-
-  function drawMoon(put, cx, cy, r, p, P) {
-    var k = Math.cos(2 * Math.PI * p), waxing = p < 0.5;
-    function lit(dx, dy) {
-      var nx = dx / (r + 0.5), ny = dy / (r + 0.5), half = Math.sqrt(Math.max(0, 1 - ny * ny));
-      return waxing ? nx > half * k : nx < -half * k;
-    }
-    for (var dy = -r; dy <= r; dy++) {
-      for (var dx = -r; dx <= r; dx++) {
-        if (dx * dx + dy * dy > r * r + r * 0.8) continue;
-        put(cx + dx, cy + dy, lit(dx, dy) ? P.moon : P.moonDark);
-      }
-    }
-    if (r >= 4) {
-      [[-2, -1], [1, 2], [2, -2], [-1, 2]].forEach(function (o) {
-        if (lit(o[0], o[1])) put(cx + o[0], cy + o[1], P.moonCrater);
-      });
-    }
-  }
-
   /* ---------- sprites ---------- */
 
   function Sprite(rows) {
@@ -301,59 +153,9 @@
   var HAT = new Sprite(['..A..', '..C..', '.CBC.', 'BCBCB']);
   var HEART = new Sprite(['.H.H.', 'HHHHH', '.HHH.', '..H..']);
 
-  var CABIN = new Sprite([
-    '.........cc...',
-    '......Rq.cc...',
-    '.....RRqqcc...',
-    '....RRRqqcc...',
-    '...RRRRqqqq...',
-    '..RRRRRqqqqq..',
-    '.rrrrrrrrrrrr.',
-    '..WWWWWWWWWW..',
-    '..wGGwwwwDDw..',
-    '..WGGWWWWDDW..',
-    '..wwwwwwwDDw..',
-    '..WWWWWWWDDW..'
-  ]);
-
   var SIGN_NOTE = new Sprite(['.NN', '.N.', 'NN.']);
 
   /* ---------- palettes ---------- */
-
-  var WORLD = {
-    day: palette({
-      sky: ['#c1c6c7', '#cacdc9', '#d3d2ca', '#dbd4c8', '#e4d6c2'],
-      sun: '#f6ead4', sunHalo: '#ece0cb',
-      cloud: '#ebe5dd', cloudLit: '#f4f0ea', cloudShade: '#dad1c6',
-      far: '#c1bab2', farLit: '#cbc5bc', farShade: '#b6afa6', snow: '#e6e0d8',
-      mid: '#b0a998', midLit: '#bab4a3', midShade: '#a59e8c', midTree: '#9c9784', midField: '#aba48f',
-      water: '#c4c6c3', waterDark: '#b8bbb8', waterLit: '#dfddd4', shore: '#9a8e7f', reed: '#8a7963',
-      meadow: '#a7a18a', meadowLit: '#b2ad96', bush: '#8d8a6e', bushLit: '#9c997d', bushShade: '#7d7a60',
-      near: '#99907a', nearLit: '#a39b84', grass: '#b0a88c',
-      tree: '#7f7a62', treeShade: '#6d6852', trunk: '#5f4d3d',
-      roof: '#6f5345', roofShade: '#5c4438', wall: '#94755f', wallShade: '#82654f',
-      door: '#503c30', window: '#dacdb7', chimney: '#7c6d60',
-      smoke: '#ede6dd', smokeDim: '#ded6cb', glint: '#f2eee6', bird: '#7d7064',
-      path: '#b3a68e', pathEdge: '#a09279', rock: '#8a8174', rockLit: '#a69e90', flower: '#e8dcae'
-    }),
-    night: palette({
-      sky: ['#0c0b0a', '#11100f', '#161412', '#1c1916', '#25201b'],
-      moon: '#ebe2d2', moonDark: '#2a2622', moonCrater: '#d2c7b5', moonHalo: '#221e1b',
-      star: ['#e6ddcf', '#a39a8e', '#645e56'],
-      cloud: '#1b1916', cloudLit: '#221f1b', cloudShade: '#171513',
-      far: '#211d1a', farLit: '#27231f', farShade: '#1c1916', snow: '#39332c',
-      mid: '#1b1815', midLit: '#201c18', midShade: '#171411', midTree: '#141210', midField: '#1e1b17',
-      water: '#161418', waterDark: '#111013', waterLit: '#35302b', shore: '#141210', reed: '#1c1814',
-      meadow: '#181613', meadowLit: '#1c1916', bush: '#121010', bushLit: '#161412', bushShade: '#0e0c0b',
-      near: '#13110f', nearLit: '#181512', grass: '#1f1b17',
-      tree: '#0f0d0c', treeShade: '#0b0a09', trunk: '#0b0a09',
-      roof: '#1a1612', roofShade: '#141110', wall: '#221c17', wallShade: '#1c1713',
-      door: '#130f0c', window: '#e2a866', chimney: '#1d1915',
-      smoke: '#2f2a25', smokeDim: '#252119', glint: '#d8cdbb',
-      firefly: '#f1c878', fireflyDim: '#7d6437',
-      path: '#1d1a16', pathEdge: '#181512', rock: '#1b1916', rockLit: '#25221e', flower: '#3a3528', windowGlow: '#33251a'
-    })
-  };
 
   var CAT_COLORS = {
     day: palette({ K: '#1e1b18', W: '#f1ebe2', E: '#d9ae45', P: '#d88f8a', H: '#d86f76', A: '#f0c24e', B: '#5f86b0', C: '#c9453a' }),
@@ -454,7 +256,6 @@
   }
 
   var cal = almanac(today());
-  var PARTY_DAYS = { newyear: 1, july4: 1, birthday: 1 };
   state.hat = { halloween: 'witch', december: 'santa', newyear: 'party', july4: 'party', birthday: 'party' }[cal.holiday] || null;
 
   var HATS = {
@@ -466,536 +267,6 @@
     day: palette({ M: '#5a3d7a', O: '#e08d3b', R: '#c9453a', W: '#f1ebe2' }),
     night: palette({ M: '#6a4a90', O: '#f0a050', R: '#c9453a', W: '#e8e0d4' })
   };
-
-  // how each season repaints the background world
-  var SEASON_TINT = {
-    spring: {
-      day: { meadow: '#9fae82', meadowLit: '#adbb8f', bush: '#7f9464', bushLit: '#93a877', bushShade: '#6c8054', midField: '#a5ad88', grass: '#aab98c', near: '#95977a', nearLit: '#a1a384', blossom: '#ecaec0' },
-      night: { meadow: '#161a13', bush: '#101410', bushLit: '#141913', midField: '#1b1e17', grass: '#1d2218', blossom: '#4a2e36' }
-    },
-    fall: {
-      day: { meadow: '#b0a07c', meadowLit: '#bdad88', bush: '#b87a45', bushLit: '#cc8d55', bushShade: '#955f37', midField: '#b59b6c', midTree: '#9c8568', grass: '#bda67a', reed: '#8f6f4b', red: '#b0553a', redLit: '#c86a4a', redShade: '#8e432e' },
-      night: { meadow: '#1b1711', bush: '#2a1b11', bushLit: '#332114', bushShade: '#20150d', midField: '#221c14', grass: '#261e14', red: '#26140f', redLit: '#2e1812', redShade: '#1e100c' }
-    },
-    winter: {
-      day: {
-        meadow: '#dcdcd6', meadowLit: '#e9e9e4', near: '#d4d5cf', nearLit: '#e7e8e3', grass: '#b3ab98',
-        mid: '#c9c9c3', midLit: '#d7d7d1', midShade: '#bdbdb7', midField: '#d2d2cc', midTree: '#8d9087',
-        bush: '#8e867a', bushLit: '#a39b8f', bushShade: '#7a7266', tree: '#dfe4df', treeShade: '#56634f',
-        water: '#cad6dc', waterDark: '#bcc8cf', waterLit: '#eef3f5', shore: '#b9b9b1', reed: '#9b8f7a',
-        roof: '#e6e6e1', roofShade: '#cfcfc9', far: '#cfcac3', farLit: '#d9d4cd', farShade: '#c4bfb8',
-        path: '#c5c3bb', pathEdge: '#b3b0a7', rock: '#9e998f', rockLit: '#eceee9'
-      },
-      night: {
-        meadow: '#2a2c31', meadowLit: '#33363c', near: '#25272c', nearLit: '#2f3237', grass: '#3a3b3e',
-        mid: '#212328', midLit: '#262930', midShade: '#1d1f24', midField: '#26282d', midTree: '#16181b',
-        bush: '#1b1816', tree: '#3a3e44', treeShade: '#111412', water: '#1d2329', waterDark: '#181d22',
-        roof: '#3b3e44', roofShade: '#2f3237',
-        path: '#2b2d32', pathEdge: '#232529', rock: '#23252a', rockLit: '#3d4046'
-      }
-    }
-  };
-
-  function seasonal(P, night) {
-    var tint = SEASON_TINT[cal.season], over = tint && tint[night ? 'night' : 'day'];
-    if (!over) return P;
-    var out = {};
-    Object.keys(P).forEach(function (k) { out[k] = P[k]; });
-    Object.keys(over).forEach(function (k) { out[k] = rgb(over[k]); });
-    return out;
-  }
-
-  /* ---------- weather: petals, leaves, snow, confetti ---------- */
-
-  var WEATHER_COLORS = {
-    snow: { day: ['#ffffff', '#eef2f4', '#dfe6ea'], night: ['#c8ccd0', '#a3a8ad', '#7c8187'] },
-    leaves: { day: ['#c8793d', '#b0553a', '#d9ae45'], night: ['#5a3a22', '#4a2a1c', '#5c4a26'] },
-    petals: { day: ['#f3c0cc', '#ecaec0', '#fbe3e8'], night: ['#5a3a44', '#4a2e36', '#6a4a52'] },
-    confetti: { day: ['#e0503a', '#f0c24e', '#5f86b0', '#8fa866', '#b07ab8'], night: ['#ff6b6b', '#ffd166', '#6bb8ff', '#8dff9a', '#d49cff'] },
-    usa: { day: ['#c9453a', '#f4f1ea', '#3d5f9e'], night: ['#ff6b6b', '#ffffff', '#6b9bff'] }
-  };
-  Object.keys(WEATHER_COLORS).forEach(function (k) {
-    WEATHER_COLORS[k] = { day: WEATHER_COLORS[k].day.map(rgb), night: WEATHER_COLORS[k].night.map(rgb) };
-  });
-
-  function weatherKind() {
-    if (PARTY_DAYS[cal.holiday] && !isNight()) return cal.holiday === 'july4' ? 'usa' : 'confetti';
-    return { spring: 'petals', fall: 'leaves', winter: 'snow' }[cal.season] || null;
-  }
-
-  function Weather(w, h, kind, ground) {
-    this.w = w;
-    this.h = h;
-    this.kind = kind;
-    this.ground = ground || function () { return h; };
-    var per = { snow: 240, leaves: 1100, petals: 1500, confetti: 420, usa: 420 }[kind];
-    this.list = [];
-    for (var i = Math.round(w * h / per); i > 0; i--) this.list.push(this.spawn(true));
-  }
-  Weather.prototype.spawn = function (anywhere) {
-    var snow = this.kind === 'snow';
-    return {
-      x: Math.random() * this.w,
-      y: anywhere ? Math.random() * this.h : -1 - Math.random() * 8,
-      v: snow ? 0.18 + Math.random() * 0.3 : 0.25 + Math.random() * 0.3,
-      drift: snow ? 0.05 : this.kind === 'leaves' ? 0.25 : 0.12,
-      s: Math.random() * 6.28,
-      c: Math.floor(Math.random() * 5)
-    };
-  };
-  Weather.prototype.draw = function (put, f) {
-    var cols = WEATHER_COLORS[this.kind][isNight() ? 'night' : 'day'], self = this;
-    this.list.forEach(function (p, i) {
-      if (!reduceMotion) {
-        p.y += p.v;
-        p.x += p.drift + Math.sin(f * 0.15 + p.s) * (self.kind === 'snow' ? 0.15 : 0.35);
-        if (p.x > self.w + 2) p.x = -2;
-        if (p.y > self.ground(Math.round(clamp(p.x, 0, self.w - 1)))) self.list[i] = p = self.spawn(false);
-      }
-      var c = cols[p.c % cols.length];
-      put(p.x, p.y, c);
-      if (self.kind === 'leaves' && ((f + i) >> 1) & 1) put(p.x + 1, p.y, c);
-      if (self.kind === 'snow' && p.c === 0) put(p.x + 1, p.y, c);
-    });
-  };
-
-  /* ---------- fireworks for new year's, july 4th, and the site's birthday ---------- */
-
-  var SPARK = ['#ff6b6b', '#ffd166', '#6bd1ff', '#b98cff', '#8dff9a', '#ffffff'].map(rgb);
-
-  function Fireworks(w, h) {
-    this.w = w;
-    this.h = h;
-    this.rockets = [];
-    this.sparks = [];
-  }
-  Fireworks.prototype.draw = function (put, f) {
-    var self = this;
-    if (!reduceMotion && f % 14 === 0 && Math.random() < 0.8) {
-      this.rockets.push({ x: this.w * (0.15 + Math.random() * 0.7), y: this.h * 0.7, top: this.h * (0.08 + Math.random() * 0.22), c: SPARK[Math.floor(Math.random() * SPARK.length)] });
-    }
-    this.rockets = this.rockets.filter(function (r) {
-      r.y -= 2.2;
-      put(r.x, r.y, r.c);
-      put(r.x, r.y + 1, SPARK[1]);
-      if (r.y > r.top) return true;
-      for (var k = 0; k < 18; k++) {
-        var a = k / 18 * 6.283, sp = 0.7 + Math.random() * 0.5;
-        self.sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 14 + Math.floor(Math.random() * 6), c: r.c });
-      }
-      return false;
-    });
-    this.sparks = this.sparks.filter(function (s) {
-      s.x += s.vx;
-      s.y += s.vy;
-      s.vy += 0.05;
-      s.vx *= 0.96;
-      s.life -= 1;
-      if (s.life > 3 || (s.life & 1)) put(s.x, s.y, s.c);
-      return s.life > 0;
-    });
-  };
-
-  /* ---------- holiday props ---------- */
-
-  var PUMPKIN = new Sprite(['..s..', '.OOO.', 'OeOeO', '.OoO.']);
-  var SNOWMAN = new Sprite(['.KKK.', 'KKKKK', '.www.', '.wen.', '.www.', 'wwwww', 'wwwww', 'wwwww', '.www.']);
-  var BAT = [new Sprite(['K...K', '.KKK.']), new Sprite(['.KKK.', 'K...K'])];
-  var TINY_HEART = new Sprite(['H.H', 'HHH', '.H.']);
-  var BULBS = ['#e0503a', '#6fbf5a', '#f0c24e', '#5f86ff'].map(rgb);
-  var PROPS = {
-    day: palette({ O: '#e07a2e', s: '#5a6e3a', e: '#5a2e10', w: '#f4f4f0', K: '#2a2622', n: '#e07a2e', bat: '#3a2a30', heart: '#e06b86' }),
-    night: palette({ O: '#9a5220', s: '#2e3a1e', e: '#ffd166', w: '#7a7d82', K: '#141210', n: '#b0561e', bat: '#6a5480', heart: '#f08aa0' })
-  };
-
-  /* ---------- background world ---------- */
-
-  function buildWorld(w, h, night) {
-    var P = seasonal(night ? WORLD.night : WORLD.day, night), PR = night ? PROPS.night : PROPS.day;
-    var tr = random(7714), sr = random(1234), dr = random(4242);
-    var back = new Bitmap(w, h), front = new Bitmap(w, h);
-    var B = back.painter(), F = front.painter();
-    var x, y, i;
-    var horizon = Math.round(h * 0.62);
-    var m = Math.max(20, (window.innerWidth - 900) / 2) / 4;
-
-    vgrad(B, 0, w, 0, horizon, P.sky);
-    rect(B, 0, horizon, w, h - horizon, P.sky[P.sky.length - 1]);
-
-    var cx = Math.round(clamp(m * 0.5, 9, w * 0.3)), cy = Math.round(h * 0.15);
-    var starList = [];
-    if (night) {
-      var phase = moonPhase(new Date());
-      starList = makeStars(sr, w, horizon - 6, Math.round(w * h / 240));
-      starList.forEach(function (s) { B(s.x, s.y, P.star[s.b]); });
-      if (illumination(phase) > 0.05) halo(B, cx, cy, 7, 13, P.moonHalo);
-      drawMoon(B, cx, cy, 6, phase, P);
-    } else {
-      halo(B, cx, cy, 8, 16, P.sunHalo);
-      disc(B, cx, cy, 7, P.sun);
-    }
-
-    // shades the world blends from its seasonal palette, so every season stays in tune
-    var haze = P.sky[P.sky.length - 1];
-    var C = {
-      farHaze: mix(P.far, haze, 0.55), snowShade: mix(P.snow, P.farShade, 0.45),
-      hill: mix(P.far, P.mid, 0.5), hillLit: mix(P.farLit, P.midLit, 0.5), hillShade: mix(P.farShade, P.midShade, 0.55),
-      hillHaze: mix(mix(P.far, P.mid, 0.5), haze, 0.35),
-      midTreeLit: mix(P.midTree, P.midLit, 0.35), hedge: mix(P.midTree, P.mid, 0.3),
-      furrow: mix(P.midField, P.midShade, 0.5),
-      meadowShade: mix(P.meadow, P.near, 0.6), meadowFleck: mix(P.meadowLit, P.grass, 0.5),
-      nearShade: mix(P.near, P.treeShade, night ? 0.35 : 0.22),
-      waterSky: mix(P.water, haze, night ? 0.25 : 0.5),
-      tuft: mix(P.near, P.grass, 0.4), tuftLit: mix(P.nearLit, P.grass, 0.55)
-    };
-
-    // a ridgeline facing the sun (upper left) gets lit faces; the far side falls into shadow
-    function range(top, cols, depth, snowAt, hazeFrom) {
-      var faces = smooth(top.map(function (_, i) {
-        return clamp((top[Math.max(0, i - 4)] - top[Math.min(w - 1, i + 4)]) / 8, -1, 1);
-      }), 5);
-      for (var rx = 0; rx < w; rx++) {
-        var face = faces[rx];
-        for (var ry = top[rx]; ry < h; ry++) {
-          var dd = ry - top[rx], col = cols.base;
-          var fade = 1 - dd / depth;
-          if (fade > 0) {
-            if (face > 0.1 && face * 1.6 * fade > dither(rx, ry)) col = cols.lit;
-            else if (face < -0.1 && -face * 1.6 * fade > dither(rx, ry)) col = cols.shade;
-          }
-          if (dd === 0) col = face >= 0 ? cols.lit : cols.shade;
-          if (snowAt) {
-            // a ragged snow line, with the shadowed faces in softer grey snow
-            var edge = snowAt + Math.round(Math.sin(rx * 0.13) * 2 + hash2(rx, 5) * 3);
-            if (ry < edge || (ry < edge + 3 && dither(rx, ry) > (ry - edge) / 3)) {
-              col = face < -0.1 && -face * 1.4 > dither(rx, ry) ? C.snowShade : P.snow;
-            }
-          }
-          if (ry > hazeFrom && smoothstep(hazeFrom, horizon + h * 0.01, ry) * 0.9 > dither(rx, ry)) col = cols.haze;
-          F(rx, ry, col);
-        }
-      }
-    }
-
-    var farTop = smooth(normalize(ridge(w, tr, 0.56)), 1).map(function (v) { return Math.round(horizon - h * 0.04 - v * h * 0.2); });
-    var snowLine = Math.min.apply(null, farTop) + Math.round(h * (cal.season === 'winter' ? 0.12 : 0.035));
-    range(farTop, { base: P.far, lit: P.farLit, shade: P.farShade, haze: C.farHaze }, h * 0.12, snowLine, horizon - h * 0.08);
-
-    var hr = random(5150);
-    var hillTop = smooth(normalize(ridge(w, hr, 0.52)), 3).map(function (v) { return Math.round(horizon + h * 0.01 - v * h * 0.11); });
-    range(hillTop, { base: C.hill, lit: C.hillLit, shade: C.hillShade, haze: C.hillHaze }, h * 0.07, null, horizon - h * 0.015);
-
-    // the near hills: farm rows that curve with the land, hedges between them, a tree line on top
-    var midTop = smooth(normalize(ridge(w, tr, 0.5)), 3).map(function (v) { return Math.round(horizon + h * 0.015 - v * h * 0.085); });
-    for (x = 0; x < w; x++) {
-      var sl = midTop[Math.min(w - 1, x + 1)] - midTop[Math.max(0, x - 1)];
-      for (y = midTop[x]; y < h; y++) {
-        var dm = y - midTop[x];
-        if (dm < 2) { F(x, y, sl < 0 ? P.midLit : P.midShade); continue; }
-        var band = Math.floor(Math.sqrt(dm) * 1.6), prevBand = Math.floor(Math.sqrt(dm - 1) * 1.6);
-        var segW = 12 + band * 5, cell = Math.floor((x + band * 37 + Math.round(Math.sin(band * 1.7) * 9)) / segW);
-        var kind = Math.floor(hash2(cell, band) * 7), col = P.mid;
-        if (kind < 2) col = band > 2 && dm % 2 === 0 ? C.furrow : P.midField;
-        else if (kind === 2) col = P.midShade;
-        // hedgerows: clumps along some field edges, never a dotted line
-        if (band !== prevBand && band > 1 && hash2(cell, band + 99) < 0.5 && hash2(x >> 1, band) < 0.7) col = C.hedge;
-        F(x, y, col);
-      }
-    }
-    var forest = smooth(normalize(ridge(w, tr, 0.7)), 4);
-    for (x = 1; x < w - 1; x += 2 + Math.floor(tr() * 3)) {
-      if (forest[x] <= 0.42) continue;
-      var th = 4 + Math.floor(tr() * 5) + (forest[x] > 0.75 && tr() < 0.4 ? 3 : 0);
-      pine(F, x, midTop[x] + 2, th, C.midTreeLit, P.midTree, P.midTree);
-    }
-
-    // layout: the lake sits under the sun or moon, the cabin in the right margin
-    var lakeCx = cx, lakeCy = Math.round(h * 0.84);
-    var lakeRx = Math.max(8, Math.round(m * 0.42)), lakeRy = Math.max(3, Math.min(Math.round(h * 0.045), Math.round(lakeRx * 0.4)));
-    var lakeBottom = lakeCy + Math.round(lakeRy * 0.35);
-    var lakeL = lakeCx - lakeRx - 2, lakeR = lakeCx + lakeRx + 2;
-    var cabinX = Math.round(clamp(w - m * 0.5 - CABIN.w / 2, w * 0.66, w - CABIN.w - 2));
-
-    var meadowTop = new Array(w), nearTop = new Array(w);
-    for (x = 0; x < w; x++) {
-      meadowTop[x] = Math.round(h * 0.735 + Math.sin(x * 0.021 + 0.5) * h * 0.022 + Math.sin(x * 0.063 + 1.7) * h * 0.01);
-      var yy = h * 0.86 + Math.sin(x * 0.043) * 2.5 + Math.sin(x * 0.11 + 2) * 1.2;
-      var dip = smoothstep(lakeR + 10, lakeR - 2, x) * smoothstep(lakeL - 10, lakeL + 2, x);
-      nearTop[x] = Math.round(yy + dip * (lakeBottom - yy));
-    }
-    var cabinBase = nearTop[cabinX + (CABIN.w >> 1)];
-    for (x = cabinX - 8; x < cabinX + CABIN.w + 8; x++) {
-      if (x < 0 || x >= w) continue;
-      var edge = Math.min(x - (cabinX - 8), cabinX + CABIN.w + 8 - x);
-      nearTop[x] = Math.round(nearTop[x] + (cabinBase - nearTop[x]) * smoothstep(0, 6, edge));
-    }
-
-    // meadow: lit along its crest, deeper toward the foreground, flecked with grass
-    for (x = 0; x < w; x++) {
-      var ml = meadowTop[Math.min(w - 1, x + 1)] - meadowTop[Math.max(0, x - 1)];
-      var span = Math.max(4, nearTop[x] - meadowTop[x]);
-      for (y = meadowTop[x]; y < h; y++) {
-        var t = (y - meadowTop[x]) / span, mc = P.meadow;
-        if (y === meadowTop[x] && ml <= 0) mc = P.meadowLit;
-        else if (t > 0.35 && (t - 0.35) * 0.9 > dither(x, y)) mc = C.meadowShade;
-        else if (hash2(x, y) < 0.035) mc = C.meadowFleck;
-        F(x, y, mc);
-      }
-    }
-
-    // groves scattered through the meadow, drawn back to front so nearer trees overlap
-    var groves = smooth(normalize(ridge(w, tr, 0.65)), 3), grove = [];
-    for (x = 2; x < w - 2; x += 3 + Math.floor(tr() * 5)) {
-      if (groves[x] < 0.55 || (x > lakeL - 6 && x < lakeR + 6) || (x > cabinX - 18 && x < cabinX + CABIN.w + 18)) continue;
-      var room = Math.max(1, Math.round((nearTop[x] - meadowTop[x]) * 0.55));
-      var depthT = tr();
-      grove.push({ x: x, y: meadowTop[x] + 2 + Math.round(depthT * room), r: 2 + (depthT > 0.6 ? 1 : 0) + Math.floor(tr() * 2) });
-    }
-    grove.sort(function (a, b) { return a.y - b.y; }).forEach(function (g) {
-      var leaves = P.red && dr() < 0.35 ? [P.redLit, P.red, P.redShade] : [P.bushLit, P.bush, P.bushShade];
-      roundTree(F, g.x, g.y, g.r, leaves, P.trunk, tr);
-      if (P.blossom) {
-        var crown = g.y - Math.max(2, Math.round(g.r * 0.8)) - g.r;
-        for (var bl = 0; bl < 4; bl++) F(g.x + Math.floor(dr() * (2 * g.r + 1)) - g.r, crown + Math.floor(dr() * (2 * g.r + 1)) - g.r, P.blossom);
-      }
-    });
-
-    // the lake reflects the sky near its far bank and darkens toward you
-    var glints = [];
-    for (y = lakeCy - lakeRy - 1; y <= lakeCy + lakeRy + 1; y++) {
-      for (x = lakeL - 1; x <= lakeR + 1; x++) {
-        var ex = (x - lakeCx) / lakeRx, ey = (y - lakeCy) / lakeRy, e = ex * ex + ey * ey;
-        if (e <= 1) {
-          var wc = P.water;
-          if (ey < -0.3 && (-0.3 - ey) * 2.2 > dither(x, y)) wc = C.waterSky;
-          else if ((y - lakeCy) % 3 === 1 && ey > -0.3) wc = P.waterDark;
-          F(x, y, wc);
-          if (Math.abs(x - lakeCx) <= 1 + Math.floor((y - lakeCy + lakeRy) * 0.25)) glints.push([x, y]);
-        } else if (e <= 1.3 && y <= lakeCy + 1) {
-          F(x, y, e <= 1.12 ? P.shore : P.meadowLit);
-        }
-      }
-      var half = Math.floor(lakeRx * Math.sqrt(Math.max(0, 1 - Math.pow((y - lakeCy) / lakeRy, 2))));
-      if (half > 3 && tr() < 0.6) {
-        var rx = lakeCx - half + 1 + Math.floor(tr() * (2 * half - 3));
-        line(F, rx, y, rx + 1 + Math.floor(tr() * 2), y, P.waterLit);
-      }
-    }
-
-    // foreground: a lit edge, darker toward the bottom of the screen
-    for (x = 0; x < w; x++) {
-      var deep = Math.max(1, h - nearTop[x]);
-      for (y = nearTop[x]; y < h; y++) {
-        var dn = y - nearTop[x], nc = P.near;
-        if (dn === 0 || (dn < 3 && dither(x, y) < 0.5 - dn * 0.15)) nc = P.nearLit;
-        else if ((dn / deep - 0.3) * 1.6 > dither(x, y)) nc = C.nearShade;
-        F(x, y, nc);
-      }
-    }
-
-    // a dirt path from the cabin door down toward you
-    var doorX = cabinX + 9.5, pathAt = [];
-    for (y = cabinBase + 1; y < h; y++) {
-      var pt = (y - cabinBase) / Math.max(1, h - cabinBase);
-      var pcx = doorX - pt * Math.min(16, m * 0.35) + Math.sin(pt * 5.5) * 2.2, pw = 0.8 + pt * 4.5;
-      pathAt[y] = [pcx, pw];
-      for (x = Math.floor(pcx - pw - 1); x <= Math.ceil(pcx + pw + 1); x++) {
-        var dpx = Math.abs(x + 0.5 - pcx);
-        if (dpx > pw + 0.6) continue;
-        F(x, y, dpx > pw - 0.4 ? P.pathEdge : hash2(x, y) < 0.08 ? P.rock : P.path);
-      }
-    }
-    function onPath(px, py) {
-      var pa = pathAt[py];
-      return pa && Math.abs(px - pa[0]) < pa[1] + 3;
-    }
-
-    // rocks and grass tufts, more of them up close
-    var gr2 = random(31337);
-    for (i = 0; i < Math.round(w / 45) + 3; i++) {
-      var rkx = Math.floor(gr2() * w), rky = nearTop[clamp(rkx, 0, w - 1)] + 3 + Math.floor(gr2() * (h - nearTop[clamp(rkx, 0, w - 1)] - 4));
-      if (onPath(rkx, rky) || (rkx > cabinX - 3 && rkx < cabinX + CABIN.w + 3 && rky < cabinBase + 3)) continue;
-      var rw = 2 + Math.floor(gr2() * 3);
-      for (var rk = 0; rk < rw; rk++) { F(rkx + rk, rky - 1, rk === 0 || rk === rw - 1 ? P.rock : P.rockLit); F(rkx + rk, rky, P.rock); }
-      F(rkx + rw, rky, C.nearShade);
-    }
-    for (i = 0; i < Math.round(w * 0.4); i++) {
-      var tx = Math.floor(gr2() * w), top0 = nearTop[clamp(tx, 0, w - 1)];
-      var ty = top0 + 2 + Math.floor(Math.pow(gr2(), 0.7) * (h - top0 - 2));
-      if (onPath(tx, ty)) continue;
-      var tuft = gr2() < 0.25 ? C.tuftLit : C.tuft;
-      F(tx, ty, tuft); F(tx - 1, ty - 1, tuft); F(tx + 1, ty - 1, tuft);
-      if (gr2() < 0.4) F(tx, ty - 2, tuft);
-      if ((cal.season === 'spring' || cal.season === 'summer') && gr2() < 0.1) F(tx, ty - 2, P.blossom || P.flower);
-    }
-
-    function bigPine(px, ph) {
-      if (px < -4 || px > w + 4) return;
-      pine(F, px, nearTop[clamp(px, 0, w - 1)] + 1, ph, P.tree, P.treeShade, P.trunk);
-    }
-    bigPine(cabinX - 5, 18);
-    bigPine(cabinX - 11, 13);
-    bigPine(cabinX + CABIN.w + 4, 21);
-    bigPine(cabinX + CABIN.w + 10, 15);
-    bigPine(lakeR + 7, 15);
-    bigPine(lakeR + 13, 10);
-
-    var cabinY = cabinBase - CABIN.h + 1;
-    if (night && P.windowGlow) {
-      halo(F, cabinX + 3, cabinY + 9, 1, 6, P.windowGlow);
-      halo(F, cabinX + 3, cabinBase + 2, 0, 4, P.windowGlow, cabinBase + 1);
-    }
-    drawSprite(F, CABIN, cabinX, cabinY, {
-      c: P.chimney, R: P.roof, q: P.roofShade, r: P.roofShade,
-      W: P.wall, w: P.wallShade, G: P.window, D: P.door
-    });
-
-    if (cal.season === 'winter') {
-      var smx = cabinX - 22;
-      if (smx > lakeR + 4) drawSprite(F, SNOWMAN, smx, nearTop[smx + 2] - SNOWMAN.h + 1, PR);
-    }
-    if (cal.holiday === 'halloween') {
-      [cabinX + 13, cabinX - 5].forEach(function (px) {
-        if (px < 0 || px > w - 6) return;
-        var py = nearTop[px + 2] - PUMPKIN.h + 1;
-        if (night) halo(F, px + 2, py + 2, 2, 6, rgb('#3a2616'));
-        drawSprite(F, PUMPKIN, px, py, PR);
-      });
-    }
-
-    for (x = 0; x < w; x += 1 + Math.floor(tr() * 3)) {
-      if (onPath(x, nearTop[x] + 1)) continue;
-      if (tr() < 0.5) F(x, nearTop[x] - 1, P.grass);
-      if (tr() < 0.15) F(x, nearTop[x] - 2, P.grass);
-    }
-    [lakeL + 1, lakeL + 3, lakeR - 2, lakeR - 4, lakeR].forEach(function (rx2) {
-      if (rx2 < 0 || rx2 >= w) return;
-      var rl = 2 + Math.floor(tr() * 3);
-      for (var j = 1; j <= rl; j++) F(rx2, nearTop[rx2] - j, P.reed);
-    });
-
-    glints = glints.filter(function (g) { return g[1] < nearTop[g[0]]; });
-    glints.forEach(function (g) { if (sr() < 0.12) F(g[0], g[1], night ? P.glint : P.waterLit); });
-
-    var birds = [];
-    if (!night) {
-      for (i = 0; i < 3; i++) birds.push({ x: sr() * w, y: Math.round(h * (0.12 + sr() * 0.22)), v: 0.18 + sr() * 0.12, p: Math.floor(sr() * 4) });
-    }
-
-    var clouds = [];
-    for (i = 0; i < (night ? 2 : 5); i++) {
-      clouds.push({
-        c: cloudCanvas(sr, P, 8 + Math.floor(sr() * 8)),
-        x: sr() * w,
-        y: Math.round(h * (0.05 + sr() * 0.3)),
-        v: 0.05 + sr() * 0.07
-      });
-    }
-
-    var fireflies = [];
-    if (night) {
-      for (i = 0; i < 9; i++) {
-        fireflies.push({ x: sr() < 0.5 ? sr() * m : w - sr() * m, y: h * (0.66 + sr() * 0.28), p: sr() * 6.28, s: 0.25 + sr() * 0.3 });
-      }
-    }
-
-    var bats = [];
-    if (cal.holiday === 'halloween') {
-      for (i = 0; i < 5; i++) bats.push({ x: dr() * w, y: h * (0.08 + dr() * 0.3), v: 0.3 + dr() * 0.3, p: dr() * 6.28 });
-    }
-    var fireworks = night && PARTY_DAYS[cal.holiday] ? new Fireworks(w, h) : null;
-
-    var chimX = cabinX + 9, chimY = cabinY - 1, smoke = [];
-    for (i = 0; i < 8; i++) smoke.push({ x: chimX + i * 0.6, y: chimY - i * 1.3, life: i * 4 });
-    var shooting = null;
-
-    return {
-      back: back,
-      front: front,
-      ground: function (gx) { return nearTop[gx]; },
-      mid: function (put, f, ctx) {
-        clouds.forEach(function (cl) {
-          if (!reduceMotion) {
-            cl.x += cl.v;
-            if (cl.x > w) cl.x = -cl.c.width;
-          }
-          ctx.drawImage(cl.c, Math.round(cl.x), cl.y);
-        });
-        birds.forEach(function (b) {
-          if (!reduceMotion) { b.x += b.v; if (b.x > w + 3) b.x = -3; }
-          var up = reduceMotion || ((f + b.p) >> 1) & 1;
-          put(b.x - 1, b.y + (up ? 0 : 1), P.bird);
-          put(b.x, b.y + (up ? 1 : 0), P.bird);
-          put(b.x + 1, b.y + (up ? 0 : 1), P.bird);
-        });
-        bats.forEach(function (b) {
-          if (!reduceMotion) { b.x += b.v; if (b.x > w + 5) b.x = -5; }
-          drawSprite(put, BAT[reduceMotion ? 0 : (f >> 1) & 1], Math.round(b.x), Math.round(b.y + Math.sin(f * 0.3 + b.p) * 2), { K: PR.bat });
-        });
-        if (fireworks) fireworks.draw(put, f);
-        if (!night) return;
-        if (!reduceMotion) twinkle(put, starList, f, P, 6);
-        if (!shooting && !reduceMotion && Math.random() < 0.004) {
-          shooting = { x: Math.random() * w * 0.8, y: Math.random() * h * 0.25, t: 0 };
-        }
-        if (shooting) {
-          for (var j = 0; j < 5; j++) {
-            var sx = shooting.x + (shooting.t - j) * 2, sy = shooting.y + (shooting.t - j);
-            if (shooting.t - j >= 0) put(sx, sy, j === 0 ? P.star[0] : j < 3 ? P.star[1] : P.star[2]);
-          }
-          if (++shooting.t > 12) shooting = null;
-        }
-      },
-      top: function (put, f) {
-        if (!reduceMotion && f % 4 === 0) smoke.push({ x: chimX + 0.5, y: chimY, life: 0 });
-        smoke.forEach(function (p, n) {
-          if (!reduceMotion) {
-            p.y -= 0.32;
-            p.x += 0.14 + Math.sin((p.life + p.x) * 0.4) * 0.08;
-            p.life += 1;
-          }
-          if (cal.holiday === 'valentine') {
-            if (n % 3 === 0) drawSprite(put, TINY_HEART, Math.round(p.x) - 1, Math.round(p.y), { H: PR.heart });
-            return;
-          }
-          put(p.x, p.y, p.life < 16 ? P.smoke : P.smokeDim);
-          if (p.life < 8) put(p.x + 1, p.y, P.smoke);
-        });
-
-        if (cal.holiday === 'december') {
-          for (var lx = 2, k = 0; lx <= 11; lx += 2, k++) {
-            var on = !night || reduceMotion || (k + (f >> 2)) % 5 !== 0;
-            put(cabinX + lx, cabinY + 7, on ? BULBS[k % 4] : P.wallShade);
-          }
-        }
-        smoke = smoke.filter(function (p) { return p.life < 30; });
-
-        if (night) {
-          if (!reduceMotion && f % 29 < 2) {
-            put(cabinX + 3, cabinY + 8, P.smoke);
-          }
-          fireflies.forEach(function (fl) {
-            var b = Math.sin(f * fl.s + fl.p);
-            var fx = fl.x + Math.sin(f * 0.05 + fl.p) * 3, fy = fl.y + Math.cos(f * 0.04 + fl.p) * 2;
-            if (b > 0.2) {
-              put(fx, fy, P.firefly);
-              if (b > 0.75) {
-                put(fx - 1, fy, P.fireflyDim); put(fx + 1, fy, P.fireflyDim);
-                put(fx, fy - 1, P.fireflyDim); put(fx, fy + 1, P.fireflyDim);
-              }
-            }
-          });
-        }
-
-        if (!reduceMotion && glints.length) {
-          for (var g = 0; g < 5; g++) {
-            var gl = glints[Math.floor(Math.random() * glints.length)];
-            put(gl[0], gl[1], night ? P.glint : P.waterLit);
-          }
-        }
-      }
-    };
-  }
 
   /* ---------- about: the favorites cabinet ---------- */
 
@@ -1405,9 +676,6 @@
     v.ctx.imageSmoothingEnabled = false;
     v.put = ctxPainter(v.ctx);
     v.scene = v.build(w, h, isNight());
-    var kind = v.hasWeather && weatherKind();
-    if (v.skipWeather && v.skipWeather.indexOf(kind) >= 0) kind = null;
-    v.weather = kind ? new Weather(w, h, kind, v.scene.ground) : null;
     v.backC = v.scene.back ? v.scene.back.canvas() : null;
     v.frontC = v.scene.front ? v.scene.front.canvas() : null;
     if (v.onMount) v.onMount(v.scene);
@@ -1419,11 +687,9 @@
     c.clearRect(0, 0, v.canvas.width, v.canvas.height);
     if (v.backC) c.drawImage(v.backC, 0, 0);
     if (s.mid) s.mid(v.put, f, c);
-    if (v.weather && s.weatherBehind) v.weather.draw(v.put, f);
     if (v.frontC) c.drawImage(v.frontC, 0, 0);
     if (s.cats) s.cats.forEach(function (cat) { cat.draw(v.put, f, night); });
     if (s.top) s.top(v.put, f, c);
-    if (v.weather && !s.weatherBehind) v.weather.draw(v.put, f);
   }
 
   function addView(v) {
@@ -1493,10 +759,60 @@
     cv.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(cv, document.body.firstChild);
     addView({
-      el: cv, canvas: cv, scale: 4, hasWeather: true, skipWeather: ['leaves'],
+      el: cv, canvas: cv, scale: 3,
       size: function () { return { w: window.innerWidth, h: window.innerHeight }; },
-      build: buildWorld
+      build: function (w, h, night) {
+        return window.PixelWorld(w, h, {
+          night: night, cal: cal, still: reduceMotion, phase: moonPhase(new Date()),
+          margin: (window.innerWidth - 900) / 2 / 3, // the content column covers the middle
+          cat: function (x, y) { return new Cat(x, y); }
+        });
+      }
     });
+  }
+
+  // what the season leaves on top of the boxes: a 240x7 strip boxes.css tiles along their edges
+  function paintTrim() {
+    var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), night = isNight(), s = cal.season, seed = 4242, x, i;
+    cv.width = 240;
+    cv.height = 7;
+    function p(px, py, c, w, h) { ctx.fillStyle = c; ctx.fillRect(px, py, w || 1, h || 1); }
+    function r() { return (seed = seed * 16807 % 2147483647) / 2147483647; }
+    if (s === 'winter') {
+      var snow = night ? ['#8fa0b5', '#b9c6d6', '#dbe4ee'] : ['#c3d2e2', '#eaf1f7', '#ffffff'];
+      for (x = 0; x < 240; x++) {
+        // periods that divide 240, so the drifts meet at the seam
+        var u = x * Math.PI / 120, d = Math.min(4, Math.round((Math.sin(u * 4) + Math.sin(u * 2 + 2) * 1.2 + Math.sin(u * 10) * 0.5) * 1.7 + 1.5));
+        if (d < 1) continue;
+        p(x, 5 - d, snow[2]);
+        if (d > 1) p(x, 6 - d, snow[1], 1, d - 1);
+        p(x, 5, snow[0]);
+        if (d > 2 && x % 7 === 3) p(x, 6, snow[0]);
+      }
+    } else {
+      var c = { spring: ['#e9a6b9', '#f7cbd6', '#c97f97'], summer: ['#6f9a52', '#93b86a', '#4d7440'], fall: ['#d9743a', '#eaa24e', '#a8472c'] }[s];
+      for (i = 0; i < 17; i++) {
+        x = Math.floor(r() * 234);
+        var k = Math.floor(r() * 3);
+        if (s === 'summer') {
+          var t = 1 + Math.floor(r() * 3);
+          p(x, 5 - t, c[k], 1, t + 1);
+          p(x + 2, 4 - (t > 1), c[(k + 1) % 3], 1, 2 + (t > 1));
+          p(x + 1, 5, c[2]);
+          if (r() < 0.3) p(x, 4 - t, '#fff3d6');
+        } else {
+          p(x, 4, c[k], 3, 1);
+          p(x + 1, 3, c[1], 2, 1);
+          p(x + (r() < 0.5 ? 0 : 1), 5, c[2], 2, 1);
+          if (r() < 0.35) p(x + 4, 5, c[1], 2, 1);
+        }
+      }
+      if (night) {
+        ctx.globalCompositeOperation = 'source-atop';
+        p(0, 0, 'rgba(18, 18, 30, 0.42)', 240, 7);
+      }
+    }
+    document.documentElement.style.setProperty('--trim', 'url(' + cv.toDataURL() + ')');
   }
 
   function setupShelf() {
@@ -1642,6 +958,7 @@
   }
 
   setupWorld();
+  paintTrim();
   setupShelf();
   setupBoard();
   var updateClock = setupClock();
@@ -1660,6 +977,7 @@
   new MutationObserver(function () {
     if (isNight() === lastNight) return;
     lastNight = isNight();
+    paintTrim();
     views.forEach(mountView);
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 

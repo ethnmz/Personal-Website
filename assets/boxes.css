@@ -1,0 +1,175 @@
+/* ---------- paper boxes: notched pixel edges, a lit top edge, a stepped shadow ---------- */
+/* everything sits on the background's 3px grid. business mode keeps its own clean cards. */
+
+body {
+  --edge: color-mix(in srgb, var(--border-color) 84%, var(--text-color));
+  --hi: color-mix(in srgb, var(--box-bg) 45%, #fff);
+  --lo: color-mix(in srgb, var(--box-bg) 86%, var(--text-color));
+  --band: color-mix(in srgb, var(--box-bg) 90%, var(--link-color));
+  --cast: rgba(40, 32, 26, 0.26);
+  --outline: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge);
+}
+
+body.dark {
+  --edge: color-mix(in srgb, #000 45%, var(--border-color));
+  --hi: color-mix(in srgb, var(--box-bg) 86%, #fff);
+  --lo: color-mix(in srgb, var(--box-bg) 70%, #000);
+  --cast: rgba(0, 0, 0, 0.5);
+}
+
+body:not(.business) {
+  & .container { gap: 27px; }
+
+  & aside .box,
+  & main .box {
+    position: relative;
+    margin-bottom: 27px;
+    padding: 15px 18px;
+    border: 0;
+    box-shadow: var(--outline), inset 0 3px var(--hi), inset 3px 0 var(--hi), inset 0 -3px var(--lo), inset -3px 0 var(--lo), 6px 6px 0 var(--cast), 3px 9px 0 var(--cast);
+  }
+
+  & main .box.path-bar { padding: 7px 18px; margin-bottom: 21px; font-size: 13px; }
+  & main p:not(.board *) { line-height: 1.6; }
+
+  & .hello-header,
+  & .page-header {
+    font-size: 27px;
+    letter-spacing: -0.02em;
+    padding-bottom: 9px;
+    margin-bottom: 15px;
+    border-bottom: 3px solid var(--lo);
+  }
+
+  & hr.dashed {
+    border: 0;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--border-color) 0 6px, transparent 6px 12px);
+    opacity: 0.7;
+  }
+
+  /* name + clock get a tag of their own so they read against any sky */
+  & .top-header { border: 0; padding: 0; }
+  & .top-header > span {
+    margin: 0 3px;
+    padding: 3px 9px;
+    background: var(--box-bg);
+    box-shadow: var(--outline), 3px 6px 0 var(--cast);
+    font-size: 13px;
+    opacity: 1;
+  }
+
+  /* sidebar */
+  & .sidebar-section h3 {
+    margin: -15px -18px 12px;
+    padding: 8px 10px;
+    border: 0;
+    border-bottom: 3px solid var(--lo);
+    background: linear-gradient(var(--band), var(--band)) 3px 3px / calc(100% - 6px) calc(100% - 3px) no-repeat;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  & .nav-group { margin: 0 0 12px; padding: 0; border: 0; }
+  & .nav-group:last-child { margin-bottom: 0; }
+  & .nav-header { margin: 0 0 3px; font-size: 11px; letter-spacing: 0.04em; opacity: 0.8; }
+
+  & .nav-link {
+    position: relative;
+    margin: 0 -6px;
+    padding: 4px 6px;
+    border: 0;
+    transition: background-color 0.12s steps(2);
+  }
+
+  /* a little pixel arrow, one dot plus eight shadows */
+  & .nav-link::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    margin-top: -2px;
+    background: var(--link-color);
+    color: var(--link-color);
+    box-shadow: -3px -3px, -3px 0, -3px 3px, -6px -6px, -6px -3px, -6px 0, -6px 3px, -6px 6px;
+    opacity: 0;
+  }
+
+  & .nav-link:hover,
+  & .nav-link[aria-current="page"] { background: var(--band); }
+  & .nav-link:hover::before,
+  & .nav-link[aria-current="page"]::before { opacity: 1; }
+  & .nav-link[aria-current="page"] { font-weight: 700; }
+
+  & .theme-select {
+    appearance: none;
+    width: calc(100% - 6px);
+    margin: 3px;
+    padding: 6px 30px 6px 9px;
+    border: 0;
+    border-radius: 0;
+    background:
+      linear-gradient(var(--link-color), var(--link-color)) right 9px top 10px / 15px 3px no-repeat,
+      linear-gradient(var(--link-color), var(--link-color)) right 12px top 13px / 9px 3px no-repeat,
+      linear-gradient(var(--link-color), var(--link-color)) right 15px top 16px / 3px 3px no-repeat,
+      var(--hi);
+    box-shadow: var(--outline);
+    font-size: 13px;
+  }
+
+  /* buttons you can actually press */
+  & :is(.np-btn, .fav-tab, .case-cta, .resume-download, .copy-btn, .mobile-modal button) {
+    border: 0;
+    border-radius: 0;
+    text-decoration: none;
+    box-shadow: var(--outline), inset 0 3px rgba(255, 255, 255, 0.32), inset 0 -3px rgba(0, 0, 0, 0.12), 0 6px var(--cast);
+    transition: transform 0.08s steps(2);
+  }
+
+  & :is(.np-btn, .fav-tab, .case-cta, .resume-download, .copy-btn):hover { filter: brightness(1.05); }
+  & :is(.np-btn, .fav-tab, .case-cta, .resume-download, .copy-btn):active { transform: translateY(3px); }
+  & .fav-tabs { gap: 12px; padding-bottom: 9px; }
+  & .np-seek { border: 0; box-shadow: var(--outline); }
+
+  /* cards inside a box */
+  & :is(.contact-block, .portfolio-item--case, .edc-card) {
+    border: 0;
+    background-color: color-mix(in srgb, var(--box-bg) 60%, var(--hi));
+    box-shadow: 0 -3px var(--border-color), 0 3px var(--border-color), -3px 0 var(--border-color), 3px 0 var(--border-color), inset 0 3px var(--hi), 3px 6px 0 color-mix(in srgb, var(--cast) 50%, transparent);
+  }
+
+  & .portfolio-item--case { transition: transform 0.12s steps(2); }
+  & :is(.portfolio-item--case, .edc-card):hover { transform: translateY(-3px); }
+
+  & .about-photo-frame { border: 0; box-shadow: var(--outline), 3px 6px 0 var(--cast); }
+
+  & :focus-visible { outline: 3px solid var(--link-color); outline-offset: 5px; }
+
+  /* the season settles on the top edges: snow, petals, grass, leaves (v2.js draws --trim) */
+  & aside .box::before,
+  & main .box::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -15px;
+    height: 21px;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--trim, none) var(--trim-x, 0) 0 / auto 21px repeat-x;
+    image-rendering: pixelated;
+  }
+
+  & main .box { --trim-x: -120px; }
+  & main .box.path-bar { --trim-x: -330px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link,
+  .portfolio-item--case,
+  .np-btn,
+  .fav-tab,
+  .case-cta { transition: none !important; }
+}
