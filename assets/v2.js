@@ -752,13 +752,14 @@
     });
   }
 
+  // the pixel lake, only on the pages that load world.js
   function setupWorld() {
     var cv = document.createElement('canvas');
     cv.id = 'world-bg';
     cv.className = 'pixel-canvas';
     cv.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(cv, document.body.firstChild);
-    addView({
+    return addView({
       el: cv, canvas: cv, scale: 3,
       size: function () { return { w: window.innerWidth, h: window.innerHeight }; },
       build: function (w, h, night) {
@@ -771,46 +772,34 @@
     });
   }
 
-  // what the season leaves on top of the boxes: a 240x7 strip boxes.css tiles along their edges
+  // what the season leaves on top of the boxes: a 240x7 strip boxes.css tiles along their edges. nothing in winter
   function paintTrim() {
+    if (cal.season === 'winter') return;
     var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), night = isNight(), s = cal.season, seed = 4242, x, i;
     cv.width = 240;
     cv.height = 7;
     function p(px, py, c, w, h) { ctx.fillStyle = c; ctx.fillRect(px, py, w || 1, h || 1); }
     function r() { return (seed = seed * 16807 % 2147483647) / 2147483647; }
-    if (s === 'winter') {
-      var snow = night ? ['#8fa0b5', '#b9c6d6', '#dbe4ee'] : ['#c3d2e2', '#eaf1f7', '#ffffff'];
-      for (x = 0; x < 240; x++) {
-        // periods that divide 240, so the drifts meet at the seam
-        var u = x * Math.PI / 120, d = Math.min(4, Math.round((Math.sin(u * 4) + Math.sin(u * 2 + 2) * 1.2 + Math.sin(u * 10) * 0.5) * 1.7 + 1.5));
-        if (d < 1) continue;
-        p(x, 5 - d, snow[2]);
-        if (d > 1) p(x, 6 - d, snow[1], 1, d - 1);
-        p(x, 5, snow[0]);
-        if (d > 2 && x % 7 === 3) p(x, 6, snow[0]);
+    var c = { spring: ['#e9a6b9', '#f7cbd6', '#c97f97'], summer: ['#6f9a52', '#93b86a', '#4d7440'], fall: ['#d9743a', '#eaa24e', '#a8472c'] }[s];
+    for (i = 0; i < 17; i++) {
+      x = Math.floor(r() * 234);
+      var k = Math.floor(r() * 3);
+      if (s === 'summer') {
+        var t = 1 + Math.floor(r() * 3);
+        p(x, 5 - t, c[k], 1, t + 1);
+        p(x + 2, 4 - (t > 1), c[(k + 1) % 3], 1, 2 + (t > 1));
+        p(x + 1, 5, c[2]);
+        if (r() < 0.3) p(x, 4 - t, '#fff3d6');
+      } else {
+        p(x, 4, c[k], 3, 1);
+        p(x + 1, 3, c[1], 2, 1);
+        p(x + (r() < 0.5 ? 0 : 1), 5, c[2], 2, 1);
+        if (r() < 0.35) p(x + 4, 5, c[1], 2, 1);
       }
-    } else {
-      var c = { spring: ['#e9a6b9', '#f7cbd6', '#c97f97'], summer: ['#6f9a52', '#93b86a', '#4d7440'], fall: ['#d9743a', '#eaa24e', '#a8472c'] }[s];
-      for (i = 0; i < 17; i++) {
-        x = Math.floor(r() * 234);
-        var k = Math.floor(r() * 3);
-        if (s === 'summer') {
-          var t = 1 + Math.floor(r() * 3);
-          p(x, 5 - t, c[k], 1, t + 1);
-          p(x + 2, 4 - (t > 1), c[(k + 1) % 3], 1, 2 + (t > 1));
-          p(x + 1, 5, c[2]);
-          if (r() < 0.3) p(x, 4 - t, '#fff3d6');
-        } else {
-          p(x, 4, c[k], 3, 1);
-          p(x + 1, 3, c[1], 2, 1);
-          p(x + (r() < 0.5 ? 0 : 1), 5, c[2], 2, 1);
-          if (r() < 0.35) p(x + 4, 5, c[1], 2, 1);
-        }
-      }
-      if (night) {
-        ctx.globalCompositeOperation = 'source-atop';
-        p(0, 0, 'rgba(18, 18, 30, 0.42)', 240, 7);
-      }
+    }
+    if (night) {
+      ctx.globalCompositeOperation = 'source-atop';
+      p(0, 0, 'rgba(18, 18, 30, 0.42)', 240, 7);
     }
     document.documentElement.style.setProperty('--trim', 'url(' + cv.toDataURL() + ')');
   }
@@ -957,7 +946,7 @@
     return;
   }
 
-  setupWorld();
+  var world = window.PixelWorld ? setupWorld() : null;
   paintTrim();
   setupShelf();
   setupBoard();
@@ -982,9 +971,9 @@
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   var resizeTimer;
-  window.addEventListener('resize', function () {
+  if (world) window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { mountView(views[0]); }, 180);
+    resizeTimer = setTimeout(function () { mountView(world); }, 180);
   });
 
   setInterval(function () {

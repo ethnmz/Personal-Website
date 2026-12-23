@@ -147,7 +147,7 @@ body:not(.business) {
 
   & :focus-visible { outline: 3px solid var(--link-color); outline-offset: 5px; }
 
-  /* the season settles on the top edges: snow, petals, grass, leaves (v2.js draws --trim) */
+  /* the season settles on the top edges: petals, grass, leaves (v2.js draws --trim) */
   & aside .box::before,
   & main .box::before {
     content: '';

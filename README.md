@@ -1,6 +1,6 @@
 # ethnmz.com
 
-My personal website: a cozy corner of the internet with a photo board, my portfolio, a video game song of the day, and the stuff I use every day. The background is pixel art drawn live in the browser. It turns to night in dark mode and changes with the seasons and holidays.
+My personal website: a cozy corner of the internet with a photo board, my portfolio, a video game song of the day, and the stuff I use every day. A drawing of me hangs around the boxes on the main pages. The colors change with the seasons and turn to night in dark mode.
 
 **[ethnmz.com](https://ethnmz.com)**
 
@@ -18,7 +18,7 @@ My personal website: a cozy corner of the internet with a photo board, my portfo
 
 - [Eleventy](https://www.11ty.dev/) templates in `src/`, with lists like projects and EDC items in `src/_data/`
 - plain HTML, CSS, and JavaScript, no framework
-- canvas pixel art in `assets/v2.js`
+- canvas pixel art in `assets/v2.js`, and a drawing of me in `assets/avatar.js`
 - GitHub Pages, deployed by GitHub Actions on every push to `main`
 
 ## Run it locally

@@ -1,0 +1,100 @@
+/* ---------- moving tiles behind the page, one quiet color per season ---------- */
+
+body { --tile-a: #c3ced5; --tile-b: #aebcc5; }
+.season-spring body { --tile-a: #c0caac; --tile-b: #abb795; }
+.season-summer body { --tile-a: #ddcc9f; --tile-b: #cbb884; }
+.season-fall body { --tile-a: #d0ab8a; --tile-b: #bd9672; }
+body.dark { --tile-a: #202a34; --tile-b: #2e3b48; }
+.season-spring body.dark { --tile-a: #252e22; --tile-b: #354131; }
+.season-summer body.dark { --tile-a: #2e2a1d; --tile-b: #423c29; }
+.season-fall body.dark { --tile-a: #32231b; --tile-b: #483327; }
+
+.tiles {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--tile-a);
+}
+
+/* checks as a drawn mask: firefox turns the usual gradient trick into triangles */
+.tiles::after {
+  --checks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0h30v30H30zM0 30h30v30H0z'/%3E%3C/svg%3E");
+  content: '';
+  position: absolute;
+  inset: -30px 0 0 -30px;
+  opacity: 0.45;
+  background: var(--tile-b);
+  -webkit-mask: var(--checks) 0 0 / 60px;
+  mask: var(--checks) 0 0 / 60px;
+  animation: tiles 3s linear infinite;
+}
+
+/* one tile over and one down lands on the same pattern, so the loop has no seam */
+@keyframes tiles { to { transform: translate(30px, 30px); } }
+
+/* ---------- the little guy: guy.js puts his body behind the boxes and his hands in front ---------- */
+
+.guy {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.guy.back {
+  z-index: -1;
+  transition: transform 0.32s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0s;
+}
+.guy.front {
+  z-index: 2;
+  transition: opacity 0.08s 0.24s;
+}
+.guy.pinned,
+.guy-hit.pinned { position: absolute; }
+.guy canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* fully hidden once he's behind the box, so he can't show through the gaps between boxes */
+.guy.back.duck {
+  transform: translateX(var(--duck));
+  opacity: 0;
+  transition: transform 0.2s ease-in, opacity 0s 0.2s;
+}
+.guy.front.duck {
+  opacity: 0;
+  transition: opacity 0.05s;
+}
+
+.guy.hop { animation: hop 0.38s ease-out; }
+@keyframes hop {
+  30% { translate: 0 -16px; }
+  70% { translate: 0 3px; }
+}
+
+.guy-hit {
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  cursor: var(--cursor-pointer, pointer);
+}
+.guy-hit.duck { pointer-events: none; }
+
+/* at night the dark hair needs an edge to stand out */
+body.dark .guy canvas {
+  --edge: #e9dcc0;
+  filter: drop-shadow(1px 0 0 var(--edge)) drop-shadow(-1px 0 0 var(--edge)) drop-shadow(0 1px 0 var(--edge)) drop-shadow(0 -1px 0 var(--edge));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tiles::after { animation: none; }
+  .guy, .guy.duck { transition: none; animation: none; }
+}
+
+body.business .tiles,
+body.business .guy,
+body.business .guy-hit { display: none; }
