@@ -53,6 +53,29 @@
     ]
   },
   {
+    "name": "Relay",
+    "lang": "TypeScript",
+    "about": "A tool that lets a hackathon team's AI coding agents build a project together at the same time. You describe the event and idea, and an AI planner splits the work into small tasks for each teammate. Then everyone's own Claude Code or Codex builds on their own computer, asks the other agents questions, reviews their changes, and merges it all into one pull request for the team to check. There's no server: the computers coordinate through git, so two agents can't grab the same task, and if a laptop crashes or falls asleep its work moves to someone else.",
+    "images": [
+      {
+        "src": "/media/relay-welcome.png",
+        "ratio": 1.581,
+        "alt": "Relay's welcome screen: Plan it together. Your agents build it together. Next to it is a map of four teammates connected to one shared project"
+      },
+      {
+        "src": "/media/relay-live.png",
+        "ratio": 1.581,
+        "alt": "Relay's Live tab during a practice run: 7 of 13 tasks merged, a map of four teammates' agents building at once, and a feed of what just happened"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://github.com/ethnmz/Relay",
+        "label": "github"
+      }
+    ]
+  },
+  {
     "name": "ShiftSync",
     "award": "3rd place &middot; NMC&sup2; track &middot; HackUTD 2026",
     "lang": "TypeScript / Python",

@@ -311,6 +311,22 @@
     "most": 960,
     "hash": "ff8749acb1d1"
   },
+  "/media/relay-welcome.png": {
+    "small": "/media/small/relay-welcome.webp",
+    "width": 960,
+    "height": 607,
+    "full": 1360,
+    "most": 960,
+    "hash": "217d8b3e127d"
+  },
+  "/media/relay-live.png": {
+    "small": "/media/small/relay-live.webp",
+    "width": 960,
+    "height": 607,
+    "full": 1360,
+    "most": 960,
+    "hash": "0b95d789aab7"
+  },
   "/media/shiftsync-hero.jpg": {
     "small": "/media/small/shiftsync-hero.webp",
     "width": 806,
