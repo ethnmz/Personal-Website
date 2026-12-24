@@ -100,8 +100,7 @@ title: "ethnmz &mdash; about"
         margin-top: 20px;
       }
 
-      /* Favorites cabinet: the pixel art wood is drawn by /assets/v2.js,
-         so every size here is a multiple of its 3px pixel grid */
+      /* Favorites cabinet: the wood is drawn by /assets/shelf.js */
       .fav-head {
         display: flex;
         align-items: flex-end;
@@ -161,19 +160,39 @@ title: "ethnmz &mdash; about"
       }
 
       .fav-icon {
+        flex-shrink: 0;
         fill: currentColor;
-        shape-rendering: crispEdges;
       }
 
       .fav-case {
+        --wood: #a9774f;
+        --wood-lit: #c08d61;
+        --wood-shade: #8a5c3b;
+        --back: #6d4735;
+        --back-shade: #573628;
         position: relative;
-        padding: 75px 21px 36px;
+        margin-top: 16px;
+        padding: 27px 28px 46px;
+      }
+
+      body.dark .fav-case {
+        --wood: #6a4331;
+        --wood-lit: #7f543d;
+        --wood-shade: #523225;
+        --back: #38211b;
+        --back-shade: #2a1713;
       }
 
       .fav-art {
         position: absolute;
         inset: 0;
-        overflow: hidden;
+      }
+
+      .fav-art > svg {
+        position: absolute;
+        inset: 0;
+        overflow: visible;
+        pointer-events: none;
       }
 
       .fav-panel {
@@ -181,7 +200,7 @@ title: "ethnmz &mdash; about"
         z-index: 1;
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 21px 12px;
+        gap: 25px 12px;
       }
 
       .fav-panel[hidden] {
@@ -225,26 +244,33 @@ title: "ethnmz &mdash; about"
         from { transform: translateY(-12px); }
       }
 
+      /* a paper label stuck on the front */
       .fav-plaque {
         position: absolute;
         z-index: 2;
-        left: 60px;
-        right: 60px;
-        bottom: 9px;
-        height: 15px;
-        line-height: 15px;
-        font-size: 10px;
+        left: 50%;
+        bottom: 15px;
+        max-width: calc(100% - 130px);
+        padding: 0 14px;
+        box-sizing: border-box;
+        height: 19px;
+        line-height: 19px;
+        font-size: 11px;
         font-weight: bold;
         text-align: center;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        color: #4a3719;
+        color: #4a2f24;
+        background: #f1e8d8;
+        border-radius: 3px 5px 3px 6px / 5px 3px 6px 3px;
+        transform: translateX(-50%) rotate(-0.5deg);
         pointer-events: none;
       }
 
       body.dark .fav-plaque {
-        color: #1c150c;
+        background: #cdbfa9;
+        color: #2c1a14;
       }
 
       @media (max-width: 500px) {
@@ -322,10 +348,10 @@ title: "ethnmz &mdash; about"
               <h3>favorites</h3>
               <div class="fav-tabs" role="tablist" aria-label="favorites">
                 <button type="button" class="fav-tab" role="tab" id="fav-tab-albums" data-tab="albums" aria-controls="fav-albums" aria-selected="true">
-                  <svg class="fav-icon" viewBox="0 0 7 6" width="14" height="12" aria-hidden="true"><path d="M2 0h5v1h-5zM2 1h5v1h-5zM2 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM0 4h3v1h-3zM4 4h3v1h-3zM0 5h3v1h-3zM4 5h3v1h-3z"/></svg>albums
+                  <svg class="fav-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.2 3.1C5.2 2.5 5.6 2.1 6.2 2L13.3.8C14 .7 14.5 1.1 14.5 1.8L14.4 11.2C14.4 12.9 13 14 11.4 14 10 14 9 13.2 9 12 9 10.6 10.3 9.7 11.7 9.7 12 9.7 12.3 9.7 12.5 9.8L12.6 4.9 7.1 5.9 7 12.7C7 14.4 5.6 15.5 4 15.5 2.6 15.5 1.6 14.7 1.6 13.5 1.6 12.1 2.9 11.2 4.3 11.2 4.6 11.2 4.9 11.2 5.1 11.3Z"/></svg>albums
                 </button>
                 <button type="button" class="fav-tab" role="tab" id="fav-tab-games" data-tab="games" aria-controls="fav-games" aria-selected="false" tabindex="-1">
-                  <svg class="fav-icon" viewBox="0 0 11 7" width="22" height="14" aria-hidden="true"><path d="M1 0h9v1h-9zM0 1h2v1h-2zM3 1h5v1h-5zM9 1h2v1h-2zM0 2h1v1h-1zM4 2h3v1h-3zM8 2h1v1h-1zM10 2h1v1h-1zM0 3h2v1h-2zM3 3h5v1h-5zM9 3h2v1h-2zM0 4h11v1h-11zM0 5h4v1h-4zM7 5h4v1h-4zM1 6h2v1h-2zM8 6h2v1h-2z"/></svg>games
+                  <svg class="fav-icon" viewBox="0 0 22 15" width="21" height="14" aria-hidden="true"><path fill-rule="evenodd" d="M6 1.2C8 .7 9 1.9 11 1.9 13 1.9 14 .6 16 1.1 19 1.7 20.4 5.2 21 9 21.4 12 20.6 14.2 18.8 14.2 16.8 14.2 16 10.6 13.7 10.5L8.2 10.6C6 10.7 5.2 14.3 3.2 14.2 1.3 14.1.6 12 1 9 1.5 5.2 3 1.9 6 1.2ZM5.8 3.7 5.8 5.1 4.4 5.2 4.5 6.8 5.9 6.7 6 8.2 7.5 8.1 7.4 6.7 8.9 6.6 8.8 5.1 7.4 5.1 7.3 3.6ZM15.8 3.5A1.2 1.2 0 1 0 15.8 5.9 1.2 1.2 0 1 0 15.8 3.5ZM13.9 6A1.1 1.1 0 1 0 13.9 8.2 1.1 1.1 0 1 0 13.9 6Z"/></svg>games
                 </button>
               </div>
             </div>
@@ -395,3 +421,5 @@ title: "ethnmz &mdash; about"
         resetPlaque();
       })();
 {% endraw %}{% endblock %}
+{% block moreScripts %}    <script src="/assets/shelf.js" defer></script>
+{% endblock %}

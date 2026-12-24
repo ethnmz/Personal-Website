@@ -9,10 +9,12 @@
     "images": [
       {
         "src": "/media/priceislive-hero.jpg",
+        "ratio": 1.501,
         "alt": "The Price is Live title card: the cartoon host Odysseus at a Greek podium over the sea"
       },
       {
         "src": "/media/priceislive-call.jpg",
+        "ratio": 1.594,
         "alt": "a group FaceTime call with the game show stage in the middle showing round 1, a mystery item, and each player's score"
       }
     ],
@@ -36,10 +38,12 @@
     "images": [
       {
         "src": "/media/shiftsync-hero.jpg",
+        "ratio": 1.501,
         "alt": "ShiftSync logo with its round mascot and the tagline: carry the context into the next shift"
       },
       {
         "src": "/media/shiftsync-app.jpg",
+        "ratio": 2.055,
         "alt": "ShiftSync handoff screen showing a voice note transcript with hedged words underlined and AI follow-up questions"
       }
     ],
@@ -62,10 +66,12 @@
     "images": [
       {
         "src": "/media/confidant-1.png",
+        "ratio": 1.614,
         "alt": "Confidant Tracker dashboard showing a ranked confidant list and detail card"
       },
       {
         "src": "/media/confidant-2.png",
+        "ratio": 1.617,
         "alt": "Confidant Tracker semester view showing a max-rank confidant"
       }
     ]
@@ -78,10 +84,12 @@
     "images": [
       {
         "src": "/media/vitalcast-onboarding.png",
+        "ratio": 1.445,
         "alt": "VitalCast AI onboarding step asking basic info"
       },
       {
         "src": "/media/vitalcast-dashboard.png",
+        "ratio": 1.45,
         "alt": "VitalCast AI dashboard showing health snapshot and action plan"
       }
     ],
@@ -99,6 +107,7 @@
     "images": [
       {
         "src": "/media/colorstack-hero.png",
+        "ratio": 1.658,
         "alt": "TAMU ColorStack website hero section with headline and photo collage",
         "full": true
       }
@@ -118,10 +127,12 @@
     "images": [
       {
         "src": "/media/bookeasy-logo.png",
+        "ratio": 1.5,
         "alt": "BookEasy logo"
       },
       {
         "src": "/media/bookeasy-app.png",
+        "ratio": 1.768,
         "alt": "BookEasy itinerary planner showing a Paris trip map and flight search"
       }
     ],

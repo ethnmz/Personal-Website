@@ -1,13 +1,13 @@
-/* ---------- moving tiles behind the page, one quiet color per season ---------- */
+/* ---------- graph paper drifting behind the page, one quiet color per season ---------- */
 
-body { --tile-a: #c3ced5; --tile-b: #aebcc5; }
-.season-spring body { --tile-a: #c0caac; --tile-b: #abb795; }
-.season-summer body { --tile-a: #ddcc9f; --tile-b: #cbb884; }
-.season-fall body { --tile-a: #d0ab8a; --tile-b: #bd9672; }
-body.dark { --tile-a: #202a34; --tile-b: #2e3b48; }
-.season-spring body.dark { --tile-a: #252e22; --tile-b: #354131; }
-.season-summer body.dark { --tile-a: #2e2a1d; --tile-b: #423c29; }
-.season-fall body.dark { --tile-a: #32231b; --tile-b: #483327; }
+body { --grid: #b8c4cb; --grid-bold: #b1bec5; }
+.season-spring body { --grid: #b5bf9f; --grid-bold: #aeb897; }
+.season-summer body { --grid: #d3c190; --grid-bold: #cdba86; }
+.season-fall body { --grid: #c5a07d; --grid-bold: #be9975; }
+body.dark { --grid: #29343f; --grid-bold: #2e3a46; }
+.season-spring body.dark { --grid: #2f392b; --grid-bold: #354030; }
+.season-summer body.dark { --grid: #393424; --grid-bold: #403a29; }
+.season-fall body.dark { --grid: #3f2d22; --grid-bold: #473327; }
 
 .tiles {
   position: fixed;
@@ -15,24 +15,24 @@ body.dark { --tile-a: #202a34; --tile-b: #2e3b48; }
   z-index: -2;
   overflow: hidden;
   pointer-events: none;
-  background: var(--tile-a);
+  background: var(--bg-color);
 }
 
-/* checks as a drawn mask: firefox turns the usual gradient trick into triangles */
+/* a fine line every 26px, a heavier one every fifth */
 .tiles::after {
-  --checks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0h30v30H30zM0 30h30v30H0z'/%3E%3C/svg%3E");
   content: '';
   position: absolute;
-  inset: -30px 0 0 -30px;
-  opacity: 0.45;
-  background: var(--tile-b);
-  -webkit-mask: var(--checks) 0 0 / 60px;
-  mask: var(--checks) 0 0 / 60px;
-  animation: tiles 3s linear infinite;
+  inset: -130px 0 0 -130px;
+  background:
+    linear-gradient(var(--grid-bold) 2.6px, transparent 0) 0 0 / 130px 130px,
+    linear-gradient(90deg, var(--grid-bold) 2.6px, transparent 0) 0 0 / 130px 130px,
+    linear-gradient(var(--grid) 1.2px, transparent 0) 0 0 / 26px 26px,
+    linear-gradient(90deg, var(--grid) 1.2px, transparent 0) 0 0 / 26px 26px;
+  animation: tiles 21.7s linear infinite;
 }
 
-/* one tile over and one down lands on the same pattern, so the loop has no seam */
-@keyframes tiles { to { transform: translate(30px, 30px); } }
+/* one big square over and down lands on the same pattern, so the loop has no seam */
+@keyframes tiles { to { transform: translate(130px, 130px); } }
 
 /* ---------- the little guy: guy.js puts his body behind the boxes and his hands in front ---------- */
 
@@ -84,6 +84,45 @@ body.dark { --tile-a: #202a34; --tile-b: #2e3b48; }
 }
 .guy-hit.duck { pointer-events: none; }
 
+/* mid-step and out in the open, so he needs a bit of shadow to stand on */
+.guy.walk::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 97.2%;
+  left: 12%;
+  right: 14%;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(40, 32, 26, 0.2);
+}
+body.dark .guy.walk::after { background: rgba(0, 0, 0, 0.45); }
+
+/* on the home page he lies on the bottom edge of the welcome box */
+.guy-spot {
+  position: relative;
+  margin: 6px auto -12px;
+  aspect-ratio: 1556 / 556;
+  cursor: var(--cursor-pointer, pointer);
+}
+.guy-spot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.guy-spot img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+  pointer-events: none;
+}
+.guy-spot .hop { animation: hop 0.38s ease-out; }
+
 /* at night the dark hair needs an edge to stand out */
 body.dark .guy canvas {
   --edge: #e9dcc0;
@@ -91,10 +130,13 @@ body.dark .guy canvas {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tiles::before,
   .tiles::after { animation: none; }
   .guy, .guy.duck { transition: none; animation: none; }
+  .guy-spot .hop { animation: none; }
 }
 
 body.business .tiles,
 body.business .guy,
+body.business .guy-spot,
 body.business .guy-hit { display: none; }

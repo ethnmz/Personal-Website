@@ -1,107 +1,87 @@
 /* Shared by every page with the sidebar layout. Page-specific rules stay in each page's <style>. */
 
 /* --- CSS VARIABLES (Colors) --- */
+/* soft browns that lean toward the season: winter is the default, page.njk adds the season class */
 :root {
-  --bg-color: #dcd4cb;         /* Main background */
-  --box-bg: #e8e1d9;           /* Container background */
-  --border-color: #b5aea5;     /* Borders */
-  --text-color: #4a3e35;       /* Main text */
-  --link-color: #7d5a44;       /* Links */
-  --select-bg: #d6cfc7;        /* Theme dropdown background */
-  --status-bg: #ece5dd;        /* Status box background */
+  --bg-color: #c3ced5;         /* Main background */
+  --box-bg: #e3e1de;           /* Container background */
+  --border-color: #b3b0ad;     /* Borders */
+  --text-color: #433e3c;       /* Main text */
+  --link-color: #6a5c57;       /* Links */
+  --select-bg: #d5d2cf;        /* Theme dropdown background */
+  --status-bg: #ebeae8;        /* Status box background */
   --header-font: 'JetBrains Mono', monospace;
   --body-font: 'JetBrains Mono', monospace;
 }
 
 body.dark {
-  --bg-color: #1e1c1a;
-  --box-bg: #28241f;
-  --border-color: #4a423a;
-  --text-color: #d8cfc2;
-  --link-color: #d9a26c;
-  --select-bg: #332e28;
-  --status-bg: #2c2823;
-}
-
-/* --- SEASONS: the browns above, each leaning very slightly toward the season's color --- */
-html.season-winter {
-  --bg-color: #d6d4d1;
-  --box-bg: #e3e1de;
-  --border-color: #b0adaa;
-  --text-color: #433e3c;
-  --link-color: #6a5c57;
-  --select-bg: #d1cfcc;
-  --status-bg: #e7e5e2;
-}
-
-html.season-winter body.dark {
-  --bg-color: #1d1c1b;
+  --bg-color: #202a34;
   --box-bg: #252422;
-  --border-color: #45423f;
+  --border-color: #595754;
   --text-color: #d1cec9;
   --link-color: #b4a191;
-  --select-bg: #2f2e2c;
-  --status-bg: #292826;
+  --select-bg: #343331;
+  --status-bg: #2c2b29;
 }
 
 html.season-spring {
-  --bg-color: #d8d7cb;
+  --bg-color: #c0caac;
   --box-bg: #e5e3d9;
-  --border-color: #b1b0a5;
+  --border-color: #b5b3a8;
   --text-color: #454235;
   --link-color: #706644;
-  --select-bg: #d3d1c7;
-  --status-bg: #e9e7dd;
+  --select-bg: #d7d5ca;
+  --status-bg: #edebe4;
 }
 
 html.season-spring body.dark {
-  --bg-color: #1d1d1a;
+  --bg-color: #252e22;
   --box-bg: #26251f;
-  --border-color: #46453a;
+  --border-color: #5a5950;
   --text-color: #d3d2c2;
   --link-color: #c0b56c;
-  --select-bg: #313028;
-  --status-bg: #2a2923;
+  --select-bg: #36352e;
+  --status-bg: #2d2c26;
 }
 
 html.season-summer {
-  --bg-color: #ddd7ca;
+  --bg-color: #ddcc9f;
   --box-bg: #e8e3d9;
-  --border-color: #b5b0a5;
+  --border-color: #b9b3a8;
   --text-color: #4b4234;
   --link-color: #7f6642;
-  --select-bg: #d6d1c7;
-  --status-bg: #ece7dd;
+  --select-bg: #dad5ca;
+  --status-bg: #efebe4;
 }
 
 html.season-summer body.dark {
-  --bg-color: #1e1d1a;
+  --bg-color: #2e2a1d;
   --box-bg: #28251f;
-  --border-color: #4a453a;
+  --border-color: #5d5950;
   --text-color: #d9d2c1;
   --link-color: #dcb569;
-  --select-bg: #333028;
-  --status-bg: #2c2923;
+  --select-bg: #38352e;
+  --status-bg: #2e2c26;
 }
 
 html.season-fall {
-  --bg-color: #ddd2ca;
+  --bg-color: #d0ab8a;
   --box-bg: #e9e0d8;
-  --border-color: #b6aca4;
+  --border-color: #baafa7;
   --text-color: #4c3d33;
   --link-color: #815840;
-  --select-bg: #d7cec6;
-  --status-bg: #ede4dc;
+  --select-bg: #dbd1c9;
+  --status-bg: #f0e9e4;
 }
 
 html.season-fall body.dark {
-  --bg-color: #1e1c1a;
+  --bg-color: #32231b;
   --box-bg: #29231e;
-  --border-color: #4b4139;
+  --border-color: #5e564f;
   --text-color: #daccc0;
   --link-color: #e29963;
-  --select-bg: #342d27;
-  --status-bg: #2d2722;
+  --select-bg: #39322d;
+  --status-bg: #2f2a25;
 }
 
 /* --- RESET & BASIC SETUP --- */
@@ -196,6 +176,45 @@ hr.dashed {
 .nav-link {
   display: block;
   padding: 2px 0;
+}
+
+/* drawn icons, five in the width of the sidebar */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  padding: 5px 0 2px;
+}
+
+.socials a {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border: 0;
+}
+
+.socials a:nth-child(odd) { rotate: -4deg; }
+.socials a:nth-child(even) { rotate: 3deg; }
+
+.socials svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.socials a:hover svg,
+.socials a:focus-visible svg { transform: translateY(-3px) rotate(9deg) scale(1.1); }
+.socials a:active svg { transform: scale(0.94); }
+
+/* the two dark ones need to lift off a dark box */
+body.dark .socials .ink { fill: #5b5869; }
+body.dark .socials .ink-sh { fill: #494656; }
+
+@media (prefers-reduced-motion: reduce) {
+  .socials svg { transition: none; }
 }
 
 /* Buttons */

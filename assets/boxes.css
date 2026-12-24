@@ -30,7 +30,7 @@ body:not(.business) {
   }
 
   & main .box.path-bar { padding: 7px 18px; margin-bottom: 21px; font-size: 13px; }
-  & main p:not(.board *) { line-height: 1.6; }
+  & main p { line-height: 1.6; }
 
   & .hello-header,
   & .page-header {
@@ -140,6 +140,69 @@ body:not(.business) {
     box-shadow: 0 -3px var(--border-color), 0 3px var(--border-color), -3px 0 var(--border-color), 3px 0 var(--border-color), inset 0 3px var(--hi), 3px 6px 0 color-mix(in srgb, var(--cast) 50%, transparent);
   }
 
+  /* labels on the portfolio: little paper tags like the ones at the top of the page */
+  & .case-tag,
+  & .case-facts > :where(li) {
+    margin: 3px;
+    padding: 1px 9px;
+    border: 0;
+    background: var(--box-bg);
+    color: var(--text-color);
+    box-shadow: 0 -3px var(--rim), 0 3px var(--rim), -3px 0 var(--rim), 3px 0 var(--rim), inset 0 3px var(--shine, var(--hi)), 3px 6px 0 color-mix(in srgb, var(--cast) 60%, transparent);
+    --rim: var(--border-color);
+  }
+
+  & .case-tag {
+    margin: 3px 12px 6px 3px;
+    background: var(--band);
+    color: var(--link-color);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    --rim: color-mix(in srgb, var(--border-color) 55%, var(--link-color));
+    --shine: color-mix(in srgb, var(--band) 60%, var(--hi));
+  }
+
+  /* awards keep their metal: tinted paper, a metal rim and a drawn medal */
+  & .award-tag {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    margin-bottom: 12px;
+    padding: 2px 10px 2px 6px;
+    background: color-mix(in srgb, var(--metal, #c8952f) 24%, var(--box-bg));
+    color: var(--text-color);
+    --rim: color-mix(in srgb, var(--metal, #c8952f) 88%, var(--text-color));
+    --shine: color-mix(in srgb, var(--metal, #c8952f) 12%, var(--hi));
+  }
+
+  & .case-facts { gap: 9px; margin: 3px 0 15px; }
+
+  /* screenshots: framed like the photo on the about page, and a row always lines up */
+  & .portfolio-img-row { align-items: stretch; gap: 15px; margin: 15px 3px 18px; }
+  & .portfolio-img-row .portfolio-img {
+    flex: var(--ratio, 1.6) 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    aspect-ratio: var(--ratio, 1.6);
+    border: 0;
+    box-shadow: var(--outline), 3px 6px 0 var(--cast);
+    transition: transform 0.12s steps(2);
+  }
+  & .portfolio-img-row .portfolio-img:hover { transform: translateY(-3px); }
+
+  /* same dashes as the dividers on the home page */
+  & .portfolio-item:not(.portfolio-item--case) {
+    margin-bottom: 21px;
+    padding-bottom: 21px;
+    border: 0;
+    background: repeating-linear-gradient(90deg, var(--border-color) 0 6px, transparent 6px 12px) left bottom / 100% 3px no-repeat;
+  }
+  & .portfolio-item:last-child { margin-bottom: 0; padding-bottom: 3px; background: none; }
+  & .portfolio-item--case { margin: 3px 3px 30px; padding: 15px; }
+
   & .portfolio-item--case { transition: transform 0.12s steps(2); }
   & :is(.portfolio-item--case, .edc-card):hover { transform: translateY(-3px); }
 
@@ -169,6 +232,7 @@ body:not(.business) {
 @media (prefers-reduced-motion: reduce) {
   .nav-link,
   .portfolio-item--case,
+  .portfolio-img,
   .np-btn,
   .fav-tab,
   .case-cta { transition: none !important; }

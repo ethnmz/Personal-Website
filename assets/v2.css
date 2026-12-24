@@ -44,39 +44,8 @@ body.dark {
   opacity: 0.75;
 }
 
-/* ---------- the cat's speech bubble ---------- */
+/* ---------- toast ---------- */
 
-.cat-bubble {
-  position: absolute;
-  z-index: 6;
-  transform: translate(-50%, calc(-100% - 8px));
-  background: var(--box-bg);
-  border: 1px solid var(--border-color);
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.18);
-  color: var(--text-color);
-  font-size: 11px;
-  line-height: 1.3;
-  padding: 4px 8px;
-  white-space: nowrap;
-  pointer-events: none;
-  animation: v2-pop 0.18s steps(3) both;
-}
-
-.cat-bubble::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -5px;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  background: var(--box-bg);
-  border-right: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-  transform: rotate(45deg);
-}
-
-.cat-bubble.out,
 .v2-toast.out {
   opacity: 0;
   transition: opacity 0.3s steps(3);
@@ -86,8 +55,6 @@ body.dark {
   from { margin-top: 4px; }
   to { margin-top: 0; }
 }
-
-/* ---------- toast ---------- */
 
 .v2-toast {
   position: fixed;
@@ -115,7 +82,6 @@ body.dark {
   --cursor-grabbing: image-set(url("/media/cursor/grabbing.png") 1x, url("/media/cursor/grabbing@2x.png") 2x) 10 9, grabbing;
   --cursor-zoom-in: image-set(url("/media/cursor/zoom.png") 1x, url("/media/cursor/zoom@2x.png") 2x) 7 7, zoom-in;
   --cursor-zoom-out: image-set(url("/media/cursor/zoom.png") 1x, url("/media/cursor/zoom@2x.png") 2x) 7 7, zoom-out;
-  --cursor-pet: image-set(url("/media/cursor/paw.png") 1x, url("/media/cursor/paw@2x.png") 2x) 10 1, pointer;
 }
 
 html {
@@ -161,7 +127,6 @@ html.party .crt-overlay {
 
 @media (prefers-reduced-motion: reduce) {
   .crt-overlay,
-  .cat-bubble,
   .v2-toast {
     animation: none;
   }
@@ -176,7 +141,6 @@ html.business {
   --cursor-grabbing: default;
   --cursor-zoom-in: zoom-in;
   --cursor-zoom-out: zoom-out;
-  --cursor-pet: pointer;
 }
 
 body.business {
@@ -202,19 +166,10 @@ body.business {
 body.business #world-bg,
 body.business .sidebar-section:has(.buttons-grid),
 body.business .crt-overlay,
-body.business .cat-bubble,
 body.business .about-photo-frame::after,
 body.business .fav-art,
 body.business .fav-plaque,
-body.business .fav-icon,
-body.business .board-art,
-body.business .board .sticker,
-body.business .board .howdy,
-body.business .board .note,
-body.business .board .card,
-body.business .board .pin,
-body.business .board .tape,
-body.business .board .pill {
+body.business .fav-icon {
   display: none !important;
 }
 
@@ -383,7 +338,7 @@ body.business .nav-link[aria-current="page"] {
 }
 
 /* buttons, panels and small cards across the pages */
-body.business :is(.np-btn, .resume-download, .case-cta, .copy-btn, .password-btn, .board-link, .mobile-modal button, .lightbox-close) {
+body.business :is(.np-btn, .resume-download, .case-cta, .copy-btn, .password-btn, .mobile-modal button, .lightbox-close) {
   border-radius: 8px;
   box-shadow: none;
   font-family: var(--body-font);
@@ -447,47 +402,4 @@ body.business .fav-cover {
   border-radius: 8px;
   box-shadow: none;
   animation: none !important;
-}
-
-/* home: the bulletin board becomes a tidy photo grid */
-body.business .board {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  aspect-ratio: auto;
-  overflow: visible;
-  container-type: normal;
-}
-
-body.business .board-item {
-  position: static;
-  width: auto;
-  padding: 0;
-  background: none;
-  box-shadow: none;
-  transform: none !important;
-}
-
-body.business .board .strip {
-  display: contents;
-}
-
-body.business .board .shot {
-  margin: 0;
-  background: none;
-}
-
-body.business .board .polaroid img,
-body.business .board .shot img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 10px;
-  background: var(--select-bg);
-}
-
-@media (max-width: 500px) {
-  body.business .board {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
