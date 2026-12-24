@@ -123,6 +123,15 @@ body.dark .guy.walk::after { background: rgba(0, 0, 0, 0.45); }
 }
 .guy-spot .hop { animation: hop 0.38s ease-out; }
 
+/* phones: he's inside a box, with his body behind whatever he's leaning on and his hands in front of it */
+.guy-nook .guy,
+.guy-nook .guy-hit {
+  position: absolute;
+  inset: 0;
+}
+.guy-nook .guy.back { z-index: 0; }
+.guy-nook .guy.walk::after { display: none; }
+
 /* at night the dark hair needs an edge to stand out */
 body.dark .guy canvas {
   --edge: #e9dcc0;
@@ -139,4 +148,5 @@ body.dark .guy canvas {
 body.business .tiles,
 body.business .guy,
 body.business .guy-spot,
+body.business .guy-nook,
 body.business .guy-hit { display: none; }

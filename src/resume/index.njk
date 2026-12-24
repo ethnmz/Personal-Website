@@ -85,14 +85,15 @@ title: "ethnmz &mdash; resume"
           <h1 class="page-header">resume</h1>
 
           <p class="page-desc">
-            Texas A&amp;M &#8226; Computer Science &#8226; <a href="mailto:ethan7714@tamu.edu">ethan7714@tamu.edu</a> &#8226; <a href="https://www.linkedin.com/in/ethnmz" target="_blank" rel="noopener">linkedin</a>
+            Texas A&amp;M &#8226; Computer Science <span class="split">&#8226;</span> <a href="mailto:ethan7714@tamu.edu">ethan7714@tamu.edu</a> &#8226; <a href="https://www.linkedin.com/in/ethnmz" target="_blank" rel="noopener">linkedin</a>
             <br><br><em>last updated: 9/12/26</em>
           </p>
 
           <a href="/media/resume.pdf" class="resume-download" download>&#8595; download resume (PDF)</a>
 
-          <div class="resume-embed-wrap">
-            <iframe src="/media/resume.pdf" title="Ethan Meza resume"></iframe>
+{% endraw %}{% set paper = "/media/resume.pdf" | smallCopy %}{% if paper %}          <a class="resume-paper" href="/media/resume.pdf" target="_blank" rel="noopener"><img src="{{ paper.small }}" width="{{ paper.width }}" height="{{ paper.height }}" alt="Ethan Meza's resume, tap to open the PDF" loading="lazy"></a>
+{% endif %}{% raw %}          <div class="resume-embed-wrap">
+            <iframe loading="lazy" src="/media/resume.pdf" title="Ethan Meza resume"></iframe>
           </div>
           <p class="resume-fallback">
             PDF not loading? <a href="/media/resume.pdf" target="_blank" rel="noopener">open it directly</a>.

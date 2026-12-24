@@ -171,8 +171,8 @@
       },
       plug: function () { // laptop on the floor, charging off the box
         N = [560, 470]; meta.wall = 196; meta.view = [188, 110, 840, 1000]; nod = -0.03;
-        var cord = curve([[250, 700], [284, 706], [272, 800], [250, 900], [300, 962], [400, 960]]); ink(cord, 15, '#1c1a20', 2); ink(cord, 7, '#5d5b66', 2);
-        solid([[196, 640, 1], [216, 640, 1], [216, 760, 1], [196, 760, 1]], '#f1e8d8', 9); solid([[216, 674, 1], [244, 678], [256, 700], [244, 722], [216, 726, 1]], '#33323b', 9);
+        if (!o.unplugged) { var cord = curve([[250, 700], [284, 706], [272, 800], [250, 900], [300, 962], [400, 960]]); ink(cord, 15, '#1c1a20', 2); ink(cord, 7, '#5d5b66', 2);
+        solid([[196, 640, 1], [216, 640, 1], [216, 760, 1], [196, 760, 1]], '#f1e8d8', 9); solid([[216, 674, 1], [244, 678], [256, 700], [244, 722], [216, 726, 1]], '#33323b', 9); }
         POSES.laptop();
         if (F0) ink(curve([[652, 783], [646, 785.5]].map(B)), 5, '#8fd18a', 2);
       },
@@ -375,6 +375,7 @@
     };
     // back hair goes under the body, so the head is drawn in two goes; the pose picks the tilt first
     var seed = 11 + (o.seed || 0) * 17, pose = POSES[o.pose || 'pocket'], real = g, dry = document.createElement('canvas').getContext('2d'); g = dry; trial = 1; pose(); trial = 0; g = real;
+    if (o.view && meta.view) meta.view = o.view;
     if (meta.view) { var v = meta.view; cv.width = Math.ceil((v[2] - v[0]) * s); cv.height = Math.ceil((v[3] - v[1]) * s); g.scale(s, s); g.translate(-v[0], -v[1]); g.lineCap = g.lineJoin = 'round'; if (meta.turn) { g.translate(meta.turn[1], meta.turn[2]); g.rotate(meta.turn[0]); g.translate(-meta.turn[1], -meta.turn[2]); } o.box = [0, 0, cv.width - 1, cv.height - 1]; }
     r = rng(seed); if (o.layer !== 'hands') { late.length = 0; if (lamp) g = dry; var face = head(); pose(); face(); g = real; }
     if (o.layer !== 'body') late.forEach(function (f) { f(); });

@@ -210,9 +210,12 @@ title: "ethnmz &mdash; daily apps"
         <div class="box">
           <h1 class="page-header">daily apps</h1>
 
-          <p class="page-desc">
-            the apps i open every day and what i actually use them for. mostly productivity stuff.
-          </p>
+          <div class="lead">
+            <p class="page-desc">
+              the apps i open every day and what i actually use them for. mostly productivity stuff.
+            </p>
+            <div class="guy-nook guy-nook--nap" aria-hidden="true"></div>
+          </div>
 
 {% endraw %}{% for app in apps %}{% if not loop.first %}
 {% endif %}          <article class="app" id="{{ app.id }}" style="--brand: {{ app.brand }}">
@@ -222,7 +225,7 @@ title: "ethnmz &mdash; daily apps"
               <p class="app-tags">[{{ app.tags | join("] [") | safe }}]</p>
               <p>{{ app.about | safe }}</p>
               <div class="app-shots">
-{% for s in app.shots %}                <button type="button" class="shot"><img src="{{ s.src }}" alt="{{ s.alt | safe }}" loading="lazy"></button>
+{% for s in app.shots %}{% set small = s.src | smallCopy %}                <button type="button" class="shot"><img src="{{ s.src }}"{{ s.src | forPhones(310) | safe }}{% if small %} style="--ratio: {{ small.width }} / {{ small.height }}"{% endif %} alt="{{ s.alt | safe }}" loading="lazy"></button>
 {% endfor %}              </div>
             </div>
           </article>
@@ -248,7 +251,7 @@ title: "ethnmz &mdash; daily apps"
         function open(btn) {
           var img = btn.querySelector('img');
           opener = btn;
-          big.src = img.currentSrc || img.src;
+          big.src = img.src;
           big.alt = img.alt;
           box.hidden = false;
           closeBtn.focus();

@@ -4,7 +4,8 @@
   "description": "ethnmz.com, built with Eleventy",
   "scripts": {
     "build": "eleventy",
-    "start": "eleventy --serve --port 8423"
+    "start": "eleventy --serve --port 8423",
+    "phone-images": "node scripts/phone-images.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.0"

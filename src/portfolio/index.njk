@@ -236,9 +236,12 @@ title: "ethnmz &mdash; portfolio"
         <div class="box">
           <h1 class="page-header">portfolio</h1>
 
-          <p class="page-desc">
-            everything I have made since college. all of it can be found on my <a href="https://github.com/ethnmz" target="_blank" rel="noopener">github</a>.
-          </p>
+          <div class="lead">
+            <p class="page-desc">
+              everything I have made since college. all of it can be found on my <a href="https://github.com/ethnmz" target="_blank" rel="noopener">github</a>.
+            </p>
+            <div class="guy-nook guy-nook--sit" aria-hidden="true"></div>
+          </div>
 
           <div class="portfolio-item portfolio-item--case">
             <span class="case-tag">case study</span>
@@ -254,8 +257,8 @@ title: "ethnmz &mdash; portfolio"
               <li>0 outages on Fly.io</li>
             </ul>
             <div class="portfolio-img-row portfolio-img-row--fit">
-              <img src="/media/stack-icon.png" style="--ratio: 1.0" class="portfolio-img" alt="Stack bot icon">
-              <img src="/media/stack-verify.png" style="--ratio: 2.283" class="portfolio-img" alt="Stack bot's Get Verified welcome message in Discord">
+              <img src="/media/stack-icon.png"{% endraw %}{{ "/media/stack-icon.png" | forPhones(160) | safe }}{% raw %} style="--ratio: 1.0" class="portfolio-img" alt="Stack bot icon">
+              <img src="/media/stack-verify.png"{% endraw %}{{ "/media/stack-verify.png" | forPhones(365) | safe }}{% raw %} style="--ratio: 2.283" class="portfolio-img" alt="Stack bot's Get Verified welcome message in Discord">
             </div>
             <a href="/portfolio/stack/" class="case-cta">read the case study &rarr;</a>
           </div>
@@ -269,10 +272,10 @@ title: "ethnmz &mdash; portfolio"
               {{ p.about | safe }}
             </p>
 {% if p.images %}            <div class="portfolio-img-row">
-{% for img in p.images %}              <img src="{{ img.src }}" style="--ratio: {{ img.ratio }}" class="portfolio-img{% if img.full %} portfolio-img--full{% endif %}" alt="{{ img.alt | safe }}">
+{% for img in p.images %}              <img src="{{ img.src }}"{{ img.src | forPhones(320) | safe }} style="--ratio: {{ img.ratio }}" class="portfolio-img{% if img.full %} portfolio-img--full{% endif %}" alt="{{ img.alt | safe }}" loading="lazy">
 {% endfor %}            </div>
 {% endif %}{% if p.links %}            <div class="portfolio-links">
-{% for l in p.links %}              <a href="{{ l.href }}" target="_blank" rel="noopener">{{ l.label | safe }} &#8599;</a>
+{% for l in p.links %}              <a href="{{ l.href }}" target="_blank" rel="noopener">{{ l.label | safe }} &#8599;&#xFE0E;</a>
 {% endfor %}            </div>
 {% endif %}          </div>
 

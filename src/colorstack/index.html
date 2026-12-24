@@ -476,6 +476,22 @@
         .stepper li + li::before {
           content: none;
         }
+
+        /* finger-sized, and 16px text so an iphone doesn't zoom in on the search box */
+        .search input {
+          font-size: 16px;
+        }
+
+        .chips {
+          gap: 8px;
+        }
+
+        .chips button,
+        .btn-small {
+          min-height: 36px;
+          padding: 4px 12px;
+          font-size: 13px;
+        }
       }
 
       @media (max-width: 480px) {

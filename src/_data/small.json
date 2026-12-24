@@ -1,0 +1,474 @@
+{
+  "/media/about-photo.jpg": {
+    "small": "/media/small/about-photo.webp",
+    "width": 460,
+    "height": 614,
+    "full": 910,
+    "most": 460,
+    "hash": "60edc214593c"
+  },
+  "/media/album-cover.png": {
+    "small": "/media/small/album-cover.webp",
+    "width": 420,
+    "height": 423,
+    "full": 634,
+    "most": 420,
+    "hash": "d79294fe11c5"
+  },
+  "/media/album-speakerboxxx.jpg": {
+    "small": "/media/small/album-speakerboxxx.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "610c2543afe8"
+  },
+  "/media/album-jsr.jpg": {
+    "small": "/media/small/album-jsr.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "e070d622c6fc"
+  },
+  "/media/album-girl-so-in-love.jpg": {
+    "small": "/media/small/album-girl-so-in-love.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "b07284a9db02"
+  },
+  "/media/album-vivy.jpg": {
+    "small": "/media/small/album-vivy.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "23038345da7c"
+  },
+  "/media/album-city-slicker.jpg": {
+    "small": "/media/small/album-city-slicker.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "aa2b8a4b5f94"
+  },
+  "/media/album-neon-white.jpg": {
+    "small": "/media/small/album-neon-white.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "73f16ec0a53c"
+  },
+  "/media/album-untourable.jpg": {
+    "small": "/media/small/album-untourable.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "c91ceed4e9e7"
+  },
+  "/media/album-simbi.jpg": {
+    "small": "/media/small/album-simbi.webp",
+    "width": 300,
+    "height": 300,
+    "full": 300,
+    "most": 300,
+    "hash": "5d5ef0c23f15"
+  },
+  "/media/album-discovery.jpg": {
+    "small": "/media/small/album-discovery.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "4d2b2ded8ada"
+  },
+  "/media/album-sonicr.jpg": {
+    "small": "/media/small/album-sonicr.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "c22d0c853985"
+  },
+  "/media/album-sf3.jpg": {
+    "small": "/media/small/album-sf3.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "781cd5793eb6"
+  },
+  "/media/album-sonic-mania.jpg": {
+    "small": "/media/small/album-sonic-mania.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "9d5339761f52"
+  },
+  "/media/album-baduizm.png": {
+    "small": "/media/small/album-baduizm.webp",
+    "width": 300,
+    "height": 298,
+    "full": 300,
+    "most": 300,
+    "hash": "bbecc24afbea"
+  },
+  "/media/album-va11halla.jpg": {
+    "small": "/media/small/album-va11halla.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "964e1c57f5d7"
+  },
+  "/media/album-undertale.jpg": {
+    "small": "/media/small/album-undertale.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "18809712bd96"
+  },
+  "/media/album-persona5.jpg": {
+    "small": "/media/small/album-persona5.webp",
+    "width": 300,
+    "height": 268,
+    "full": 600,
+    "most": 300,
+    "hash": "6b6ddb4bcba1"
+  },
+  "/media/album-crepuscular.jpg": {
+    "small": "/media/small/album-crepuscular.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "9c8abeef9e70"
+  },
+  "/media/album-imaginal-disk.jpg": {
+    "small": "/media/small/album-imaginal-disk.webp",
+    "width": 300,
+    "height": 300,
+    "full": 600,
+    "most": 300,
+    "hash": "5b5bea5f37c4"
+  },
+  "/media/game-persona5.jpg": {
+    "small": "/media/small/game-persona5.webp",
+    "width": 300,
+    "height": 450,
+    "full": 1440,
+    "most": 300,
+    "hash": "720f161d3e34"
+  },
+  "/media/game-undertale.png": {
+    "small": "/media/small/game-undertale.webp",
+    "width": 300,
+    "height": 450,
+    "full": 1440,
+    "most": 300,
+    "hash": "62d393b7183a"
+  },
+  "/media/game-bombrush.jpg": {
+    "small": "/media/small/game-bombrush.webp",
+    "width": 300,
+    "height": 450,
+    "full": 1440,
+    "most": 300,
+    "hash": "23ee96763603"
+  },
+  "/media/game-cuphead.jpg": {
+    "small": "/media/small/game-cuphead.webp",
+    "width": 300,
+    "height": 450,
+    "full": 1667,
+    "most": 300,
+    "hash": "894734b094f4"
+  },
+  "/media/game-katanazero.jpg": {
+    "small": "/media/small/game-katanazero.webp",
+    "width": 300,
+    "height": 450,
+    "full": 1440,
+    "most": 300,
+    "hash": "3cee007664d0"
+  },
+  "/media/game-kirby.jpg": {
+    "small": "/media/small/game-kirby.webp",
+    "width": 300,
+    "height": 450,
+    "full": 1000,
+    "most": 300,
+    "hash": "cefcd22d9702"
+  },
+  "/media/edc-iphone17.png": {
+    "small": "/media/small/edc-iphone17.webp",
+    "width": 294,
+    "height": 600,
+    "full": 294,
+    "most": 400,
+    "hash": "5ed814726d73"
+  },
+  "/media/edc-pixel3a.png": {
+    "small": "/media/small/edc-pixel3a.webp",
+    "width": 372,
+    "height": 600,
+    "full": 372,
+    "most": 400,
+    "hash": "33dc3ca633bf"
+  },
+  "/media/edc-garmin.png": {
+    "small": "/media/small/edc-garmin.webp",
+    "width": 400,
+    "height": 225,
+    "full": 600,
+    "most": 400,
+    "hash": "6f2116dd7305"
+  },
+  "/media/edc-lenovo.png": {
+    "small": "/media/small/edc-lenovo.webp",
+    "width": 400,
+    "height": 331,
+    "full": 600,
+    "most": 400,
+    "hash": "ac1a702052f8"
+  },
+  "/media/edc-macbook.png": {
+    "small": "/media/small/edc-macbook.webp",
+    "width": 400,
+    "height": 423,
+    "full": 567,
+    "most": 400,
+    "hash": "6d66ca263ace"
+  },
+  "/media/edc-airpods.png": {
+    "small": "/media/small/edc-airpods.webp",
+    "width": 400,
+    "height": 330,
+    "full": 600,
+    "most": 400,
+    "hash": "a5cab775d6a7"
+  },
+  "/media/edc-sony.png": {
+    "small": "/media/small/edc-sony.webp",
+    "width": 400,
+    "height": 427,
+    "full": 562,
+    "most": 400,
+    "hash": "9c2a401baabf"
+  },
+  "/media/edc-nook.png": {
+    "small": "/media/small/edc-nook.webp",
+    "width": 400,
+    "height": 512,
+    "full": 469,
+    "most": 400,
+    "hash": "5fc7bee4ef33"
+  },
+  "/media/edc-ti84.png": {
+    "small": "/media/small/edc-ti84.webp",
+    "width": 400,
+    "height": 275,
+    "full": 600,
+    "most": 400,
+    "hash": "342cb393f3a7"
+  },
+  "/media/priceislive-hero.jpg": {
+    "small": "/media/small/priceislive-hero.webp",
+    "width": 806,
+    "height": 537,
+    "full": 806,
+    "most": 960,
+    "hash": "2b03c1a75a0d"
+  },
+  "/media/priceislive-call.jpg": {
+    "small": "/media/small/priceislive-call.webp",
+    "width": 960,
+    "height": 602,
+    "full": 1200,
+    "most": 960,
+    "hash": "ff8749acb1d1"
+  },
+  "/media/shiftsync-hero.jpg": {
+    "small": "/media/small/shiftsync-hero.webp",
+    "width": 806,
+    "height": 537,
+    "full": 806,
+    "most": 960,
+    "hash": "5615f777da62"
+  },
+  "/media/shiftsync-app.jpg": {
+    "small": "/media/small/shiftsync-app.webp",
+    "width": 960,
+    "height": 467,
+    "full": 1200,
+    "most": 960,
+    "hash": "9ac59db72651"
+  },
+  "/media/confidant-1.png": {
+    "small": "/media/small/confidant-1.webp",
+    "width": 960,
+    "height": 595,
+    "full": 2882,
+    "most": 960,
+    "hash": "ea909a78f39a"
+  },
+  "/media/confidant-2.png": {
+    "small": "/media/small/confidant-2.webp",
+    "width": 960,
+    "height": 594,
+    "full": 2888,
+    "most": 960,
+    "hash": "6c5cbafcc211"
+  },
+  "/media/vitalcast-onboarding.png": {
+    "small": "/media/small/vitalcast-onboarding.webp",
+    "width": 960,
+    "height": 664,
+    "full": 1470,
+    "most": 960,
+    "hash": "b96536b8f8fb"
+  },
+  "/media/vitalcast-dashboard.png": {
+    "small": "/media/small/vitalcast-dashboard.webp",
+    "width": 960,
+    "height": 662,
+    "full": 1491,
+    "most": 960,
+    "hash": "fd61d547985c"
+  },
+  "/media/colorstack-hero.png": {
+    "small": "/media/small/colorstack-hero.webp",
+    "width": 960,
+    "height": 579,
+    "full": 1600,
+    "most": 960,
+    "hash": "9df31124fff2"
+  },
+  "/media/bookeasy-logo.png": {
+    "small": "/media/small/bookeasy-logo.webp",
+    "width": 960,
+    "height": 640,
+    "full": 1536,
+    "most": 960,
+    "hash": "850d839ea263"
+  },
+  "/media/bookeasy-app.png": {
+    "small": "/media/small/bookeasy-app.webp",
+    "width": 960,
+    "height": 543,
+    "full": 1588,
+    "most": 960,
+    "hash": "0df6c71088e8"
+  },
+  "/media/stack-icon.png": {
+    "small": "/media/small/stack-icon.webp",
+    "width": 400,
+    "height": 400,
+    "full": 400,
+    "most": 400,
+    "hash": "2928e17e815b"
+  },
+  "/media/stack-verify.png": {
+    "small": "/media/small/stack-verify.webp",
+    "width": 1100,
+    "height": 482,
+    "full": 1210,
+    "most": 1100,
+    "hash": "a37a8a53919a"
+  },
+  "/media/apps/todoist-1.jpg": {
+    "small": "/media/small/todoist-1.webp",
+    "width": 960,
+    "height": 604,
+    "full": 1500,
+    "most": 960,
+    "hash": "b1bda2334794"
+  },
+  "/media/apps/todoist-2.jpg": {
+    "small": "/media/small/todoist-2.webp",
+    "width": 960,
+    "height": 603,
+    "full": 1500,
+    "most": 960,
+    "hash": "fa6f9f28982a"
+  },
+  "/media/apps/beeper-1.jpg": {
+    "small": "/media/small/beeper-1.webp",
+    "width": 960,
+    "height": 602,
+    "full": 1500,
+    "most": 960,
+    "hash": "d9991b48ece4"
+  },
+  "/media/apps/beeper-2.jpg": {
+    "small": "/media/small/beeper-2.webp",
+    "width": 960,
+    "height": 643,
+    "full": 1500,
+    "most": 960,
+    "hash": "59f205c7f50e"
+  },
+  "/media/apps/copilot-1.jpg": {
+    "small": "/media/small/copilot-1.webp",
+    "width": 960,
+    "height": 578,
+    "full": 1500,
+    "most": 960,
+    "hash": "99728ad333a1"
+  },
+  "/media/apps/copilot-2.jpg": {
+    "small": "/media/small/copilot-2.webp",
+    "width": 739,
+    "height": 415,
+    "full": 739,
+    "most": 960,
+    "hash": "68b36ef9fd00"
+  },
+  "/media/apps/obsidian-1.jpg": {
+    "small": "/media/small/obsidian-1.webp",
+    "width": 960,
+    "height": 605,
+    "full": 1500,
+    "most": 960,
+    "hash": "8e1aa92fedc5"
+  },
+  "/media/apps/obsidian-2.jpg": {
+    "small": "/media/small/obsidian-2.webp",
+    "width": 960,
+    "height": 504,
+    "full": 1500,
+    "most": 960,
+    "hash": "4ae4fd9e6945"
+  },
+  "/media/apps/notion-1.jpg": {
+    "small": "/media/small/notion-1.webp",
+    "width": 960,
+    "height": 605,
+    "full": 1500,
+    "most": 960,
+    "hash": "aab476c7b308"
+  },
+  "/media/apps/notion-2.jpg": {
+    "small": "/media/small/notion-2.webp",
+    "width": 960,
+    "height": 605,
+    "full": 1500,
+    "most": 960,
+    "hash": "783458a01965"
+  },
+  "/media/resume.pdf": {
+    "small": "/media/small/resume.webp",
+    "width": 1020,
+    "height": 1320,
+    "full": 2040,
+    "most": 1020,
+    "hash": "bc4366cb2bee"
+  }
+}

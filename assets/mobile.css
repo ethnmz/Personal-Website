@@ -1,0 +1,479 @@
+/* ---------- phones: 700px and under. page.njk only switches this file on there, so none of it can reach the desktop ---------- */
+
+:root {
+  --tabs: 60px;
+  --under: calc(var(--tabs) + env(safe-area-inset-bottom, 0px)); /* everything the tab bar covers */
+}
+
+html { scroll-padding: 14px 0 calc(var(--under) + 14px); }
+
+body {
+  padding: max(16px, env(safe-area-inset-top)) 15px calc(var(--under) + 12px);
+  font-size: 15px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* as tall as the screen ever gets, so it doesn't jump when the browser's bar slides away */
+.tiles { bottom: auto; height: 100vh; height: 100lvh; }
+
+.container { display: flex; flex-direction: column; gap: 0; }
+main { width: 100%; min-width: 0; }
+.top-header { margin-bottom: 18px; }
+.box.path-bar { display: none; } /* the page says its name right under this, and the tab bar shows where you are */
+
+/* ---------- boxes ---------- */
+
+body {
+  /* a small paper tag: links and buttons you tap */
+  --tag: 0 -3px var(--border-color), 0 3px var(--border-color), -3px 0 var(--border-color), 3px 0 var(--border-color);
+}
+
+body:not(.business) {
+  & main .box { margin-bottom: 21px; padding: 15px; }
+  & .hello-header,
+  & .page-header { margin-bottom: 14px; font-size: 26px; }
+}
+
+body.business .box { padding: 16px; }
+
+/* ---------- the tab bar ---------- */
+
+.tabs {
+  position: fixed;
+  z-index: 890;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: var(--tabs);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--box-bg) var(--grain);
+  box-shadow: 0 -3px var(--edge), inset 0 3px var(--hi);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 3px;
+  border: 0;
+  color: var(--text-color);
+  font-size: 11px;
+  line-height: 1.2;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tab svg {
+  width: 29px;
+  height: 29px;
+  overflow: visible;
+  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.tab:active svg { transform: translateY(2px) scale(0.92); }
+
+.tab[aria-current="page"],
+.tab.here,
+.tab[aria-expanded="true"] {
+  color: var(--link-color);
+  font-weight: 700;
+}
+.tab[aria-current="page"],
+.tab.here { background: linear-gradient(var(--band), var(--band)) 0 3px / 100% 100% no-repeat; }
+.tab[aria-current="page"]::before,
+.tab.here::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--link-color);
+}
+
+.tabs .ink { fill: #2f2c37; }
+/* lift the dark drawings off a dark bar, same as the social icons */
+body.dark .tabs .ink { fill: #5b5869; }
+body.business .tab svg { filter: grayscale(1); }
+body.business .tab-menu svg { filter: none; }
+
+.tab-menu path {
+  fill: var(--link-color);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.1s;
+}
+.tab-menu[aria-expanded="true"] path:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.tab-menu[aria-expanded="true"] path:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+.tab-menu[aria-expanded="true"] path:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- the menu: the desktop sidebar, slid up over the page. without javascript it stays at the end of the page ---------- */
+
+.menu-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 880;
+  display: block;
+  touch-action: none;
+  background: rgba(24, 19, 15, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+.js aside {
+  position: fixed;
+  z-index: 885;
+  left: 0;
+  right: 0;
+  bottom: var(--under);
+  box-sizing: border-box;
+  max-height: calc(100vh - var(--under) - 24px);
+  max-height: calc(100dvh - var(--under) - 24px);
+  padding: 0 15px;
+  background: var(--bg-color);
+  box-shadow: 0 -3px var(--border-color);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: 0;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform 0.2s ease-in, visibility 0s 0.2s;
+}
+
+/* the little handle: you can pull it back down */
+.js aside::before {
+  content: '';
+  display: block;
+  width: 45px;
+  height: 6px;
+  margin: 9px auto 15px;
+  background: var(--border-color);
+}
+
+.menu-open { overflow: hidden; }
+.menu-open .menu-shade { opacity: 1; visibility: visible; transition: opacity 0.2s; }
+.menu-open aside { visibility: visible; transform: none; transition: transform 0.28s cubic-bezier(0.2, 1.05, 0.4, 1); }
+
+aside .box { margin-bottom: 18px; }
+body:not(.business) aside .box { margin-bottom: 21px; padding: 15px; }
+
+/* theme: the name and the picker on one line */
+.theme-box { display: flex; align-items: center; gap: 15px; }
+.theme-box .theme-select { flex: 1; min-height: 44px; font-size: 16px; } /* under 16px an iphone zooms in on it */
+.sidebar-section.theme-box h3,
+body:not(.business) .sidebar-section.theme-box h3 { margin: 0; padding: 0; border: 0; background: none; }
+body:not(.business) .theme-box .theme-select { background-position: right 12px top 17px, right 15px top 20px, right 18px top 23px, 0 0; }
+
+/* pages: big tiles, two across */
+.nav-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.nav-box h3 { grid-column: 1 / -1; }
+body:not(.business) .nav-box h3 { margin: -15px -15px 0; }
+.nav-box .nav-group { display: contents; }
+.nav-box .nav-header { display: none; }
+.nav-box .nav-link { display: flex; align-items: center; justify-content: center; min-height: 44px; }
+.nav-box .nav-link[href="/vgm/"] { grid-column: 1 / -1; }
+.nav-box .socials { grid-column: 1 / -1; justify-content: space-between; padding: 3px 0 0; }
+.nav-box .socials a { width: 48px; height: 48px; }
+
+body:not(.business) .nav-box .nav-link {
+  margin: 0;
+  padding: 0 6px;
+  background: color-mix(in srgb, var(--box-bg) 60%, var(--hi));
+  box-shadow: var(--tag), inset 0 3px var(--hi);
+}
+body:not(.business) .nav-box .nav-link[aria-current="page"] { background: var(--band); }
+body:not(.business) .nav-box .nav-link:active { transform: translateY(2px); }
+
+/* the three little buttons in a row */
+.sidebar-section:has(.buttons-grid) h3 { display: none; }
+.buttons-grid { flex-flow: row wrap; justify-content: center; gap: 9px; }
+
+/* the case study's contents list */
+.js aside .toc { position: relative; top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.toc h3 { grid-column: 1 / -1; }
+body:not(.business) .toc h3 { margin: -15px -15px 9px; }
+.toc a { display: flex; align-items: center; min-height: 40px; }
+
+/* ---------- the "designed for desktop" notice ---------- */
+
+.mobile-modal { background-image: var(--grain); font-size: 15px; }
+.mobile-modal button { min-height: 46px; padding: 8px 20px; font-size: 15px; }
+body:not(.business) .mobile-modal {
+  border: 0;
+  box-shadow: var(--outline), inset 0 3px var(--hi), inset 3px 0 var(--hi), inset 0 -3px var(--lo), inset -3px 0 var(--lo), 6px 6px 0 var(--cast);
+}
+
+/* ---------- him ---------- */
+
+.guy-nook { position: relative; flex: none; display: block; }
+
+/* the intro line with him next to it, on top of whatever comes next */
+body:not(.business) .lead { display: flex; align-items: flex-end; gap: 12px; }
+body:not(.business) .lead .page-desc { flex: 1; min-width: 0; align-self: center; margin: 0 0 18px; }
+.guy-nook--sit { width: 40%; max-width: 160px; aspect-ratio: 528 / 866; }
+.guy-nook--walk { width: 31%; max-width: 130px; aspect-ratio: 536 / 1130; }
+
+/* apps: asleep against the note, so it has to be as tall as he is */
+.guy-nook--nap { width: 35%; max-width: 140px; aspect-ratio: 542 / 926; margin-left: -11px; }
+body:not(.business) .lead:has(.guy-nook--nap) {
+  isolation: isolate;
+  align-items: flex-end;
+  margin-bottom: 9px;
+  background: linear-gradient(var(--lo), var(--lo)) left bottom / 100% 3px no-repeat;
+  padding: 3px 0 3px 3px;
+}
+body:not(.business) .lead:has(.guy-nook--nap) .page-desc {
+  position: relative;
+  z-index: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin: 0 0 3px;
+  padding: 9px 12px;
+  background: color-mix(in srgb, var(--box-bg) 60%, var(--hi));
+  box-shadow: var(--tag), inset 0 3px var(--hi);
+}
+
+/* ---------- home ---------- */
+
+/* the player: cover on the left, song next to it, controls across the bottom */
+.box:has(> .np-disc-wrap) { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 15px; align-items: center; align-content: start; }
+.box:has(> .np-disc-wrap) > :is(h3, hr, .np-controls, .np-footer) { grid-column: 1 / -1; }
+.box > .np-disc-wrap { width: 92px; height: 92px; margin: 6px 0; }
+.box > .np-disc-wrap + .np-info { margin: 0; text-align: left; }
+body .bottom-split .box > h3 { margin-bottom: 0; }
+.bottom-split { gap: 0 15px; }
+.status-box p { margin: 3px 0; }
+.update-entry p { margin: 3px 0 0; }
+.update-entry:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+
+.np-game { display: inline-flex; align-items: center; min-height: 40px; margin: -3px 0; }
+.np-controls { gap: 15px; max-width: none; margin: 12px 3px 6px; }
+.np-btn { width: 44px; height: 44px; font-size: 15px; }
+.np-btn svg { width: 21px; height: 21px; }
+.np-time { font-size: 12px; }
+
+/* a thin bar with a finger-sized area around it */
+.np-seek { position: relative; height: 44px; border: 0; border-radius: 0; background: none; overflow: visible; }
+.np-seek::before { content: ''; position: absolute; inset: 17px 3px; background: var(--select-bg); }
+.np-seek-fill { position: relative; top: 17px; left: 3px; height: 10px; max-width: calc(100% - 6px); }
+body:not(.business) .np-seek { box-shadow: none; }
+body:not(.business) .np-seek::before { box-shadow: var(--outline); }
+
+/* ---------- song of the day ---------- */
+
+.np-stage .np-disc-wrap { width: 62%; max-width: 240px; height: auto; aspect-ratio: 1; margin: 9px auto 18px; }
+
+.archive-item { position: relative; flex-direction: column; align-items: flex-start; gap: 2px; padding: 11px 0; }
+.archive-title { text-align: left; border: 0; font-size: 14px; }
+.archive-title::after { content: ''; position: absolute; inset: 0; } /* the whole row opens it */
+.archive-item:active { background: var(--band); }
+
+/* ---------- about ---------- */
+
+.about-header { display: block; text-align: left; }
+.about-bio { margin: 18px 0 0; font-size: 15px; }
+body.business .about-photo-frame { display: block; width: fit-content; margin: 0 auto; }
+
+/* leaning on the photo */
+body:not(.business) .about-header { display: grid; grid-template-columns: min(56%, 205px) minmax(0, 1fr); gap: 0; align-items: end; isolation: isolate; }
+body:not(.business) .about-header .about-bio { grid-column: 1 / -1; }
+body:not(.business) .about-photo-frame { z-index: 1; display: block; margin-left: 3px; }
+body:not(.business) .about-photo { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+.guy-nook--lean { width: min(87%, 139px); aspect-ratio: 528 / 1120; margin: 0 0 -5px 1px; }
+
+.contact-email { min-height: 44px; }
+
+.fav-head { flex-wrap: wrap; align-items: center; padding-bottom: 12px; }
+.fav-tabs { gap: 12px; padding: 3px; }
+body:not(.business) .fav-tabs { padding-bottom: 6px; }
+.fav-tab { min-height: 42px; padding: 0 12px; font-size: 13px; }
+
+.fav-case { padding: 27px 24px 15px; }
+.fav-panel,
+.fav-albums { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px 14px; }
+
+/* the paper label follows along the bottom of the screen, then sticks to the shelf at the end */
+.fav-plaque {
+  position: sticky;
+  left: auto;
+  bottom: calc(var(--under) + 12px);
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  max-width: 100%;
+  height: 38px;
+  margin: 15px auto 0;
+  padding: 0 14px;
+  font-size: 12px;
+  line-height: 15px;
+  white-space: normal;
+  transform: rotate(-0.5deg);
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- portfolio ---------- */
+
+.portfolio-name,
+a.portfolio-name { display: block; width: fit-content; font-size: 17px; line-height: 1.35; }
+.portfolio-lang { margin-left: 0; font-size: 13px; }
+.portfolio-collab { margin-top: 3px; font-size: 13px; line-height: 1.45; }
+.portfolio-desc { margin: 9px 0 3px; }
+
+/* four lines, then "read more" (mobile.js adds the button) */
+.js .portfolio-item:not(.portfolio-item--case) .portfolio-desc:not(.all) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.read-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link-color);
+  font: 700 14px var(--body-font);
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
+/* screenshots: a row you swipe, big enough to actually see */
+body .container .portfolio-img-row,
+.app-shots {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin: 6px -15px 3px;
+  padding: 6px 18px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 18px;
+  scrollbar-width: none;
+}
+.portfolio-img-row::-webkit-scrollbar,
+.app-shots::-webkit-scrollbar { display: none; }
+
+body .container .portfolio-img-row .portfolio-img {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  height: clamp(150px, 48vw, 270px);
+  aspect-ratio: var(--ratio, 1.6);
+  scroll-snap-align: start;
+}
+body .container .portfolio-img-row .portfolio-img:only-child { width: 100%; height: auto; }
+body.business .portfolio-item--case { overflow: clip; }
+
+.portfolio-links { display: flex; flex-wrap: wrap; gap: 15px; margin: 6px 3px 6px; }
+.portfolio-links a { display: inline-flex; align-items: center; min-height: 38px; margin: 0; padding: 0 14px; border: 0; font-size: 14px; }
+body:not(.business) .portfolio-links a { background: color-mix(in srgb, var(--box-bg) 60%, var(--hi)); box-shadow: var(--tag), inset 0 3px var(--hi), 3px 6px 0 color-mix(in srgb, var(--cast) 50%, transparent); }
+body.business .portfolio-links a { padding: 0 14px; border: 1px solid var(--border-color); border-radius: 8px; }
+.portfolio-links a:active { transform: translateY(2px); }
+
+.case-cta { display: block; margin-top: 9px; padding: 11px 12px; text-align: center; font-size: 15px; }
+body:not(.business) .case-tag { margin-bottom: 9px; }
+
+.lightbox-overlay { padding: 12px; }
+
+/* ---------- the case study ---------- */
+
+.back-link { padding: 9px 12px 9px 0; margin: -9px 0 0; border: 0; font-size: 14px; }
+.chip-nav { gap: 9px; }
+.chip-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 11px; font-size: 13px; }
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.deep summary { padding: 12px; }
+
+/* the goals table turns into a card per goal */
+.goals, .goals tbody, .goals tr, .goals td { display: block; }
+.goals { font-size: 14px; }
+.goals thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.goals tr { padding: 11px 0; border-bottom: 1px dashed var(--border-color); }
+.goals tr:last-child { border-bottom: 0; padding-bottom: 0; }
+.goals td { padding: 0; border: 0; }
+.goals td:nth-child(1) { font-weight: 700; font-size: 15px; }
+.goals td:nth-child(2) { margin-bottom: 6px; opacity: 0.8; }
+.goals td:nth-child(n + 3) { display: flex; }
+.goals td:nth-child(n + 3)::before { flex: none; width: 74px; color: var(--link-color); }
+.goals td:nth-child(3)::before { content: 'target'; }
+.goals td:nth-child(4)::before { content: 'result'; }
+.goals td:nth-child(4) { font-weight: 700; }
+.goals td:nth-child(4)::before { font-weight: 400; }
+
+/* ---------- resume ---------- */
+
+/* phones can't show a pdf inside a page, so they get a picture of it that opens the real one */
+.resume-embed-wrap,
+.resume-fallback { display: none; }
+.page-desc .split { display: block; height: 0; overflow: hidden; } /* a new line instead of a dot left hanging */
+.resume-paper { position: relative; display: block; max-width: 420px; margin: 21px auto 9px; border: 0; background: #fff; }
+.resume-paper img { display: block; width: 100%; height: auto; }
+.resume-paper::after {
+  content: 'tap to open';
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  padding: 5px 12px;
+  background: #f1e8d8;
+  color: #4a2f24;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 3px 5px 3px 6px / 5px 3px 6px 3px;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
+  transform: translateX(-50%) rotate(-1deg);
+}
+body:not(.business) .resume-paper { box-shadow: var(--outline), 3px 6px 0 var(--cast); }
+body.business .resume-paper { border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+
+.resume-download { padding: 13px 10px; }
+
+/* ---------- edc ---------- */
+
+.edc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 15px; margin: 3px 3px 6px; }
+.edc-card { min-width: 0; box-sizing: border-box; }
+.edc-card-img img { width: 100%; height: 100%; }
+/* an odd one out gets the whole row */
+.edc-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ---------- daily apps ---------- */
+
+.app { grid-template-columns: 48px minmax(0, 1fr); gap: 0 13px; padding: 18px 0 9px; }
+.app-icon { grid-row: span 2; width: 48px; height: 48px; border-radius: 11px; }
+.app-body { display: contents; }
+.app-name { align-self: end; }
+.app-body > .app-tags { margin: 0; align-self: start; font-size: 13px; }
+.app-body > p:not(.app-tags),
+.app-shots { grid-column: 1 / -1; }
+.app-body > p:not(.app-tags) { margin: 11px 0 6px; }
+.app-shots .shot { flex: none; scroll-snap-align: start; }
+.app-shots img { width: auto; height: clamp(150px, 48vw, 270px); aspect-ratio: var(--ratio, auto); }
+
+.lightbox { padding: 12px; }
+.lightbox img { max-width: 100%; }
+.lightbox-close { top: max(14px, env(safe-area-inset-top)); width: 46px; height: 46px; font-size: 24px; }
+
+/* ---------- fingers don't hover: a tap would leave these stuck halfway up ---------- */
+
+@media (hover: none) {
+  body:not(.business) :is(.portfolio-item--case, .edc-card):hover,
+  body:not(.business) .portfolio-img-row .portfolio-img:hover,
+  .app-shots .shot:hover img { transform: none; }
+  .resume-paper:active,
+  .portfolio-img:active,
+  .shot:active img { filter: brightness(0.94); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab svg, .tab-menu path, .menu-shade, .js aside, .menu-open aside { transition: none; }
+}

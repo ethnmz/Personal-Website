@@ -328,8 +328,9 @@ title: "ethnmz &mdash; about"
 
           <div class="about-header">
             <div class="about-photo-frame">
-              <img src="/media/about-photo.jpg" class="about-photo" alt="photo of Ethan">
+              <img src="/media/about-photo.jpg"{% endraw %}{{ "/media/about-photo.jpg" | forPhones(180) | safe }}{% raw %} class="about-photo" alt="photo of Ethan">
             </div>
+            <div class="guy-nook guy-nook--lean" aria-hidden="true"></div>
             <p class="about-bio">
               Hello, I'm Ethan Meza, a current engineering student at Texas A&M University. I have a strong passion for technology, more specifically web design and organization. I aspire to become a product manager at a tech company due to my love for working with others and bringing ideas from the brightest minds to life. In my free time, I enjoy playing video games, listening to music, and reading books. If it wasn't obvious already, my favorite topic of all time is music from video games. I also love to spend my time researching topics in domestic and international politics as well as psychology. 
             </p>
@@ -357,10 +358,10 @@ title: "ethnmz &mdash; about"
             </div>
             <div class="fav-case" id="fav-case" data-tab="albums">
 {% endraw %}              <div class="fav-panel fav-games" id="fav-games" role="tabpanel" aria-labelledby="fav-tab-games" data-label="{{ favorites.games | length }} games &middot; hover one" hidden>
-{% for c in favorites.games %}                <img src="{{ c.img }}" class="fav-cover" alt="{{ c.alt | safe }}" style="--i: {{ loop.index0 }}">
+{% for c in favorites.games %}                <img src="{{ c.img }}"{{ c.img | forPhones(95) | safe }} class="fav-cover" alt="{{ c.alt | safe }}" style="--i: {{ loop.index0 }}" loading="lazy">
 {% endfor %}{% raw %}              </div>
 {% endraw %}              <div class="fav-panel fav-albums" id="fav-albums" role="tabpanel" aria-labelledby="fav-tab-albums" data-label="{{ favorites.albums | length }} albums &middot; hover one">
-{% for c in favorites.albums %}                <img src="{{ c.img }}" class="fav-cover" alt="{{ c.alt | safe }}" style="--i: {{ loop.index0 }}">
+{% for c in favorites.albums %}                <img src="{{ c.img }}"{{ c.img | forPhones(95) | safe }} class="fav-cover" alt="{{ c.alt | safe }}" style="--i: {{ loop.index0 }}" loading="lazy">
 {% endfor %}{% raw %}              </div>
               <div class="fav-plaque" aria-hidden="true"></div>
             </div>
@@ -375,13 +376,20 @@ title: "ethnmz &mdash; about"
         var shelf = document.getElementById('fav-case');
         var plaque = shelf.querySelector('.fav-plaque');
         var tabs = Array.prototype.slice.call(document.querySelectorAll('.fav-tab'));
+        var touch = window.matchMedia('(hover: none)').matches;
+
+        // phones only load the covers that are showing. a computer gets both tabs ready ahead of time
+        if (!window.matchMedia('(max-width: 700px)').matches) {
+          shelf.querySelectorAll('.fav-cover').forEach(function (c) { c.loading = 'eager'; });
+        }
 
         function openPanel() {
           return shelf.querySelector('.fav-panel:not([hidden])');
         }
 
         function resetPlaque() {
-          plaque.textContent = openPanel().getAttribute('data-label');
+          var label = openPanel().getAttribute('data-label');
+          plaque.textContent = touch ? label.replace('hover', 'tap') : label;
         }
 
         function select(tab, focus) {
@@ -412,11 +420,13 @@ title: "ethnmz &mdash; about"
           });
         });
 
-        shelf.addEventListener('mouseover', function (e) {
+        function name(e) {
           var cover = e.target.closest('.fav-cover');
           if (cover) plaque.textContent = cover.alt.replace(/ cover art$/, '');
           else resetPlaque();
-        });
+        }
+        shelf.addEventListener('mouseover', name);
+        shelf.addEventListener('click', name);
         shelf.addEventListener('mouseleave', resetPlaque);
         resetPlaque();
       })();

@@ -85,12 +85,16 @@ html.season-fall body.dark {
 }
 
 /* --- RESET & BASIC SETUP --- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
   font-family: var(--body-font);
   margin: 0;
-  padding: 20px;
+  padding: 20px max(20px, env(safe-area-inset-right)) 20px max(20px, env(safe-area-inset-left)); /* clear of the notch on a sideways phone */
   font-size: 14px;
   line-height: 1.4;
 }
@@ -122,6 +126,15 @@ a {
   aside {
     order: 2;
   }
+}
+
+/* the phone version is in mobile.css, and these only show up there */
+.tabs,
+.menu-shade,
+.read-more,
+.resume-paper,
+.guy-nook {
+  display: none;
 }
 
 /* --- GENERAL BOX STYLES --- */

@@ -586,16 +586,19 @@ htmlOpen: "<html lang=\"en\">"
           grid-template-columns: minmax(0, 1fr);
         }
 
+        .link-list li > span:first-child {
+          display: block;
+        }
+      }
+
+      /* the diagram needs more room than a small tablet has */
+      @media (max-width: 780px) {
         .arch-row {
           flex-direction: column;
         }
 
         .arch-row .arrow {
           transform: rotate(90deg);
-        }
-
-        .link-list li > span:first-child {
-          display: block;
         }
       }
 {% endraw %}{% endblock %}
@@ -773,7 +776,7 @@ htmlOpen: "<html lang=\"en\">"
               <div class="node node-user">members<small>discord</small></div>
               <span class="arrow" aria-hidden="true">&rarr;</span>
               <div class="node node-bot">Stack bot<small>python &middot; discord.py</small><small>docker on fly.io</small></div>
-              <span class="arrow" aria-hidden="true">&harr;</span>
+              <span class="arrow" aria-hidden="true">&harr;&#xFE0E;</span>
               <div class="node node-db">SQLite<small>source of truth</small></div>
             </div>
             <div class="arch-down" aria-hidden="true">&darr; sync worker (locked) &darr;</div>
@@ -878,7 +881,7 @@ htmlOpen: "<html lang=\"en\">"
           <h2 id="links-h"><span class="num">09</span> links &amp; media</h2>
           <div class="media-grid">
             <figure>
-              <img src="/media/stack-verify.png" class="portfolio-img" alt="Stack bot's Get Verified welcome message in Discord">
+              <img src="/media/stack-verify.png"{% endraw %}{{ "/media/stack-verify.png" | forPhones(330) | safe }}{% raw %} class="portfolio-img" alt="Stack bot's Get Verified welcome message in Discord">
               <figcaption>the Get Verified welcome message</figcaption>
             </figure>
             <figure class="placeholder-media">
@@ -895,7 +898,7 @@ htmlOpen: "<html lang=\"en\">"
             </figure>
           </div>
           <ul class="link-list">
-            <li><span>source code</span> private repo (club-internal). <a href="mailto:ethanmeza43@gmail.com?subject=Stack%20repo%20access">ask me for a walkthrough &#8599;</a></li>
+            <li><span>source code</span> private repo (club-internal). <a href="mailto:ethanmeza43@gmail.com?subject=Stack%20repo%20access">ask me for a walkthrough &#8599;&#xFE0E;</a></li>
           </ul>
         </section>
 

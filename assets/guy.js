@@ -1,14 +1,16 @@
 // the little guy who lives around the boxes: his body goes behind them and his hands go over the edge.
-// on the home page he's inside one instead. avatar.js draws him, this decides where he is and what he's doing
+// on the home page he's inside one instead. avatar.js draws him, this decides where he is and what he's doing.
+// a phone has no room beside the boxes, so there he only shows up on pages that save him a spot inside one (.guy-nook, sized in mobile.css)
 (function () {
   'use strict';
 
   // main: beside the box, follows you down the page
   // pinned: stays put on the page, and main hides while it's on screen
+  // nook: what he does on a phone, if it isn't main
   var PAGES = {
     '/': { inside: { pose: 'sprawl', face: 'smile', hover: 'happy' } },
     '/about/': { main: { pose: 'lean', face: 'smug', hover: 'smile' } },
-    '/portfolio/': { main: { pose: 'plug', face: 'deadpan', hover: 'smile' } },
+    '/portfolio/': { main: { pose: 'plug', face: 'deadpan', hover: 'smile' }, nook: { pose: 'plug', face: 'smile', hover: 'happy', unplugged: 1, view: [298, 124, 826, 990] } },
     '/resume/': { main: { pose: 'climb', face: 'grumpy', hover: 'deadpan' } },
     '/vgm/': { pinned: { pose: 'perch', face: 'vibe', hover: 'smile', extra: 'headphones' }, main: { pose: 'peek', face: 'kitty', hover: 'vibe', extra: 'headphones' } },
     '/edc/': { main: { pose: 'walk', face: 'smile', hover: 'happy', look: [-1, 0], extra: 'headphones' } },
@@ -22,34 +24,38 @@
   var root = document.documentElement;
   var container = document.querySelector('.container'), main = document.querySelector('main');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = window.matchMedia('(max-width: 700px)'), hovers = window.matchMedia('(hover: hover)').matches;
   var mouse = null, guys = [];
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function sketch(o) { return window.Avatar.make(Object.assign({ style: 'cutout', outfit: 'hoodie', build: 'tall' }, o)); }
-  function layer(cls) {
+  function layer(cls, into) {
     var d = document.createElement('div');
     d.className = cls;
     d.setAttribute('aria-hidden', 'true');
-    return document.body.appendChild(d);
+    return (into || document.body).appendChild(d);
   }
 
-  function Guy(c, pinned) {
+  function Guy(c, pinned, nook) {
     var g = this, tag = pinned ? ' pinned' : '';
     g.c = c;
     g.pinned = pinned;
+    g.nook = nook;
     g.cache = new Map();
     g.lift = 0;
     g.start = Math.random() * 4000;
     g.away = {};
-    g.back = layer('guy back' + tag);
-    g.front = layer('guy front' + tag);
-    g.hit = layer('guy-hit' + tag);
+    g.back = layer('guy back' + tag, nook);
+    g.front = layer('guy front' + tag, nook);
+    g.hit = layer('guy-hit' + tag, nook);
     g.back.appendChild(document.createElement('canvas'));
     g.front.appendChild(document.createElement('canvas'));
-    g.meta = sketch({ pose: c.pose, px: 0.05 }).meta;
+    g.meta = sketch({ pose: c.pose, view: c.view, px: 0.05 }).meta;
     if (c.pose === 'walk') g.back.classList.add('walk');
-    g.hit.addEventListener('mouseenter', function () { g.over = true; tick(); });
-    g.hit.addEventListener('mouseleave', function () { g.over = false; tick(); });
+    if (hovers) {
+      g.hit.addEventListener('mouseenter', function () { g.over = true; tick(); });
+      g.hit.addEventListener('mouseleave', function () { g.over = false; tick(); });
+    }
     g.hit.addEventListener('click', function () { g.poke(); });
     if (c.pose === 'peek') {
       g.hide('start', true);
@@ -90,6 +96,14 @@
     var g = this, pose = g.c.pose, m = g.meta, v = m.view, W = v[2] - v[0], H = v[3] - v[1];
     var vw = root.clientWidth, vh = window.innerHeight, box = main.getBoundingClientRect(), narrow = container.getBoundingClientRect().width < 700;
     var px, x, y, w, h;
+    if (g.nook) { // the css already decided where and how big, so he just fills it
+      var spot = g.nook.getBoundingClientRect();
+      g.vh = vh;
+      g.gone = !spot.width;
+      g.rect = { x: spot.left, y: spot.top, w: spot.width, h: spot.height };
+      g.resize(spot.width / W);
+      return;
+    }
     px = Math.min(SIZE, (vw - box.right - 6) / (v[2] - m.wall), vh * 0.62 / H);
     g.gone = narrow || px < 0.17;
     w = W * px;
@@ -112,11 +126,7 @@
     }
     g.vh = vh;
     g.rect = { x: x, y: y, w: w, h: h };
-    if (px !== g.px) {
-      g.px = px;
-      g.cache.clear();
-      g.key = '';
-    }
+    g.resize(px);
     var ox = x + (g.pinned ? scrollX : 0), oy = y + (g.pinned ? scrollY : 0), wall = (m.wall - v[0]) * px;
     function put(e, l, t, wide, tall) {
       e.style.cssText = 'left:' + l + 'px;top:' + t + 'px;width:' + wide + 'px;height:' + tall + 'px;--duck:' + (wall - w - 10) + 'px;' + (g.gone ? 'display:none' : '');
@@ -127,11 +137,18 @@
     g.seen = !g.gone && (!g.pinned || (y < vh - h * 0.45 && y > -h * 0.4));
   };
 
+  Guy.prototype.resize = function (px) {
+    if (px === this.px) return;
+    this.px = px;
+    this.cache.clear();
+    this.key = '';
+  };
+
   // drawings are kept, so a loop is only drawn once
   Guy.prototype.frame = function (part, o) {
-    var g = this, key = part + JSON.stringify(o), c = g.cache.get(key), ratio = clamp(window.devicePixelRatio || 1, 1, 2);
+    var g = this, key = part + JSON.stringify(o), c = g.cache.get(key), ratio = clamp(window.devicePixelRatio || 1, 1, g.nook ? 3 : 2);
     if (c) g.cache.delete(key);
-    else c = sketch(Object.assign({}, o, { pose: g.c.pose, extra: g.c.extra, layer: part, px: g.px * ratio, ratio: ratio }));
+    else c = sketch(Object.assign({}, o, { pose: g.c.pose, extra: g.c.extra, view: g.c.view, unplugged: g.c.unplugged, layer: part, px: g.px * ratio, ratio: ratio }));
     g.cache.set(key, c);
     if (g.cache.size > 40) g.cache.delete(g.cache.keys().next().value);
     return c;
@@ -441,14 +458,26 @@
     if (!queued) queued = requestAnimationFrame(function () { queued = 0; place(); tick(); });
   }
 
-  if (page.pinned) guys.push(new Guy(page.pinned, true));
-  if (page.main) guys.push(new Guy(page.main, false));
+  function start() {
+    guys.forEach(function (g) { [g.back, g.front, g.hit].forEach(function (e) { e.remove(); }); });
+    guys = [];
+    if (phone.matches) {
+      var nook = document.querySelector('.guy-nook');
+      if (nook) guys.push(new Guy(page.nook || page.main, false, nook));
+    } else {
+      if (page.pinned) guys.push(new Guy(page.pinned, true));
+      if (page.main) guys.push(new Guy(page.main, false));
+    }
+    place();
+    tick();
+  }
+  phone.addEventListener('change', start); // turning the phone sideways can switch between the two
+
   window.addEventListener('scroll', soon, { passive: true });
   window.addEventListener('resize', soon);
   window.addEventListener('load', soon);
   window.addEventListener('mousemove', function (e) { mouse = [e.clientX, e.clientY]; }, { passive: true });
   if ('ResizeObserver' in window) new ResizeObserver(soon).observe(main);
-  place();
-  tick();
+  start();
   setInterval(tick, page.pinned ? 40 : 120);
 })();

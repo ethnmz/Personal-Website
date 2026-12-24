@@ -2,7 +2,7 @@
 {{ (htmlOpen or "<html>") | safe }}
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script>
       // tint the boxes to the season before anything paints (same calendar and ?date= preview as the background)
       (function () {
@@ -14,7 +14,7 @@
         } catch (e) {}
         if (!ymd) ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
         var m = +ymd.split('-')[1];
-        document.documentElement.classList.add('season-' + (m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'fall' : 'winter'));
+        document.documentElement.classList.add('js', 'season-' + (m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'fall' : 'winter'));
       })();
     </script>
 {% if description %}    <meta name="description" content="{{ description | safe }}">
@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="/assets/v2.css">
     <link rel="stylesheet" href="/assets/boxes.css">
     <link rel="stylesheet" href="/assets/guy.css">
+    <link rel="stylesheet" href="/assets/mobile.css" media="(max-width: 700px)">
   </head>
   <body>
 
@@ -42,7 +43,7 @@
 
     <div class="container">
 
-      <aside>
+      <aside id="menu">
 {% include "partials/sidebar.njk" %}{% block sidebarLast %}{% raw %}        <div class="box sidebar-section">
           <h3>buttons</h3>
           <div class="buttons-grid">
@@ -56,6 +57,7 @@
 
 {% block main %}{% endblock %}    </div>
 
+{% include "partials/tabbar.njk" %}
     <div class="mobile-modal-overlay" id="mobile-modal-overlay">
       <div class="mobile-modal">
         <h3>heads up &#8982;</h3>
@@ -121,6 +123,7 @@
     <script src="/assets/v2.js" defer></script>
     <script src="/assets/avatar.js" defer></script>
     <script src="/assets/guy.js" defer></script>
+    <script src="/assets/mobile.js" defer></script>
 {% block moreScripts %}{% endblock %}
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bdf4b1ba951e4b668c1fe5f697a97f86"}'></script>
