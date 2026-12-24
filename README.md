@@ -1,6 +1,6 @@
 # ethnmz.com
 
-My personal website: a cozy corner of the internet with a photo board, my portfolio, a video game song of the day, and the stuff I use every day. A drawing of me hangs around the boxes on the main pages. The colors change with the seasons and turn to night in dark mode.
+My personal website: a cozy corner of the internet with my portfolio, a video game song of the day, and the stuff I use every day. A drawing of me hangs around the boxes on the main pages. Graph paper drifts by behind it all, the colors change with the season, and there's a dark mode.
 
 **[ethnmz.com](https://ethnmz.com)**
 
