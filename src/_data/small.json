@@ -327,21 +327,21 @@
     "most": 960,
     "hash": "9ac59db72651"
   },
-  "/media/confidant-1.png": {
-    "small": "/media/small/confidant-1.webp",
+  "/media/confidant-semesters.jpg": {
+    "small": "/media/small/confidant-semesters.webp",
     "width": 960,
-    "height": 595,
-    "full": 2882,
+    "height": 516,
+    "full": 1865,
     "most": 960,
-    "hash": "ea909a78f39a"
+    "hash": "0486e0307290"
   },
-  "/media/confidant-2.png": {
-    "small": "/media/small/confidant-2.webp",
+  "/media/confidant-edit.jpg": {
+    "small": "/media/small/confidant-edit.webp",
     "width": 960,
-    "height": 594,
-    "full": 2888,
+    "height": 516,
+    "full": 1865,
     "most": 960,
-    "hash": "6c5cbafcc211"
+    "hash": "804ca7212fd8"
   },
   "/media/vitalcast-onboarding.png": {
     "small": "/media/small/vitalcast-onboarding.webp",

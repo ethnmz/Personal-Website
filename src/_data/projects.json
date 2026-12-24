@@ -88,14 +88,14 @@
     "about": "Confidant Tracker turns your real communication data into a Persona 5-style confidant menu. It reads iMessage, macOS call history, and Beeper (Instagram/WhatsApp/Discord) entirely on-device, with no network calls and no data ever leaving the machine. Each contact gets scored on message volume, active days, and call time with a 21-day recency decay, then mapped onto a 1&ndash;10 rank tracked independently per academic semester, so you can see who you were actually closest to each semester instead of just an all-time average. Most importantly, everything runs locally and stays secure.",
     "images": [
       {
-        "src": "/media/confidant-1.png",
-        "ratio": 1.614,
-        "alt": "Confidant Tracker dashboard showing a ranked confidant list and detail card"
+        "src": "/media/confidant-semesters.jpg",
+        "ratio": 1.859,
+        "alt": "Confidant Tracker semester view in red, black and white: a ranked list with names blurred, a Justice tarot card at rank 7, unlocked abilities, and bond stats"
       },
       {
-        "src": "/media/confidant-2.png",
-        "ratio": 1.617,
-        "alt": "Confidant Tracker semester view showing a max-rank confidant"
+        "src": "/media/confidant-edit.jpg",
+        "ratio": 1.861,
+        "alt": "Confidant Tracker edit screen with the full deck of tarot cards to pick from, a note box, and stats that can be adjusted"
       }
     ]
   },
