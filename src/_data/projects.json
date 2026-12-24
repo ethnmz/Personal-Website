@@ -1,5 +1,28 @@
 [
   {
+    "name": "StackHack 2027 Website",
+    "lang": "Next.js",
+    "about": "The official site for StackHack 27, TAMU ColorStack's first-ever hackathon. I made the entire site top to bottom, from the first Figma mockup to the live build. The whole page is a construction site: a crane stacks blocks in the hero, and each section below it is its own illustrated scene. It went through 16 versions in Figma, along with a full illustration kit, and covers everything from the schedule and prizes to sponsors, the team, and an FAQ.",
+    "images": [
+      {
+        "src": "/media/stackhack-hero.jpg",
+        "ratio": 1.655,
+        "alt": "StackHack website hero: big StackHack lettering and a countdown next to a crane lifting a block onto a stack"
+      },
+      {
+        "src": "/media/stackhack-figma.jpg",
+        "ratio": 1.653,
+        "alt": "the Figma file for the StackHack site, showing versions of the page side by side above the illustration kit"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://sh27.tamucolorstack.com/",
+        "label": "sh27.tamucolorstack.com"
+      }
+    ]
+  },
+  {
     "name": "The Price is Live",
     "award": "2nd place &middot; Chert track &middot; HackUTA 2026",
     "awardTier": "silver",

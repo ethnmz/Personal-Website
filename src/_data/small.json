@@ -279,6 +279,22 @@
     "most": 400,
     "hash": "342cb393f3a7"
   },
+  "/media/stackhack-hero.jpg": {
+    "small": "/media/small/stackhack-hero.webp",
+    "width": 960,
+    "height": 580,
+    "full": 1600,
+    "most": 960,
+    "hash": "e4c9bf0917f0"
+  },
+  "/media/stackhack-figma.jpg": {
+    "small": "/media/small/stackhack-figma.webp",
+    "width": 960,
+    "height": 581,
+    "full": 2000,
+    "most": 960,
+    "hash": "a772af3bf7e8"
+  },
   "/media/priceislive-hero.jpg": {
     "small": "/media/small/priceislive-hero.webp",
     "width": 806,
