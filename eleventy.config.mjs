@@ -1,4 +1,7 @@
 // ethnmz.com: pages live in src/, shared pieces in src/_includes, build output in _site/
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
 export default function (eleventyConfig) {
   // only these get copied into the site, so local-only folders (unblurred screenshots, raw media) never ship
   eleventyConfig.addPassthroughCopy({
@@ -14,6 +17,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('navCurrent', function (href, url) {
     var current = href === url || (href !== '/' && url.indexOf(href) === 0);
     return current ? ' aria-current="page"' : '';
+  });
+
+  // tags each stylesheet and script link with a hash of its contents (site.css?v=1a2b3c4d), so after a deploy
+  // a browser can't pair the new page with styles it saved from the old one
+  eleventyConfig.addTransform('versionAssets', function (content) {
+    if (!(this.page.outputPath || '').endsWith('.html')) return content;
+    return content.replace(/((?:href|src)=")\/(assets\/[\w.-]+\.(?:css|js))"/g, function (all, attr, file) {
+      return attr + '/' + file + '?v=' + createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8) + '"';
+    });
   });
 
   return {
