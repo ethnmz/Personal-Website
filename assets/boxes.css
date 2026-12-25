@@ -1,5 +1,5 @@
 /* ---------- paper boxes: notched pixel edges, a lit top edge, a stepped shadow ---------- */
-/* everything sits on the background's 3px grid. business mode keeps its own clean cards. */
+/* everything sits on the background's 3px grid. ":root body" lets these win over each page's own styles. */
 
 body {
   --edge: color-mix(in srgb, var(--border-color) 84%, var(--text-color));
@@ -17,7 +17,7 @@ body.dark {
   --cast: rgba(0, 0, 0, 0.5);
 }
 
-body:not(.business) {
+:root body {
   & .container { gap: 27px; }
 
   & aside .box,

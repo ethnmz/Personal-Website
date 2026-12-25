@@ -144,9 +144,3 @@ body.dark .guy canvas {
   .guy, .guy.duck { transition: none; animation: none; }
   .guy-spot .hop { animation: none; }
 }
-
-body.business .tiles,
-body.business .guy,
-body.business .guy-spot,
-body.business .guy-nook,
-body.business .guy-hit { display: none; }

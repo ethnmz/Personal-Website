@@ -19,7 +19,7 @@
   var SIZE = 0.4;
 
   var page = PAGES[location.pathname.replace(/index\.html$/, '')];
-  if (!page || !window.Avatar || document.body.classList.contains('business')) return;
+  if (!page || !window.Avatar) return;
 
   var root = document.documentElement;
   var container = document.querySelector('.container'), main = document.querySelector('main');

@@ -11,8 +11,6 @@ My personal website: a cozy corner of the internet with my portfolio, a video ga
 | ![home page in dark mode](docs/screenshots/home-dark.png) | ![about page](docs/screenshots/about.png) |
 | **portfolio** | **edc** |
 | ![portfolio page](docs/screenshots/portfolio.png) | ![everyday carry page](docs/screenshots/edc.png) |
-| **business mode** | |
-| ![portfolio page in business mode](docs/screenshots/business.png) | |
 
 ## Built with
 

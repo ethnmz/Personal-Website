@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var box = document.getElementById('fav-case');
-  if (!box || document.body.classList.contains('business')) return;
+  if (!box) return;
 
   var TOP = 1; // where the top board starts, px from the top of the case
   var ids = 0, seed = 7;

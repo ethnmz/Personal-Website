@@ -28,13 +28,11 @@ body {
   --tag: 0 -3px var(--border-color), 0 3px var(--border-color), -3px 0 var(--border-color), 3px 0 var(--border-color);
 }
 
-body:not(.business) {
+:root body {
   & main .box { margin-bottom: 21px; padding: 15px; }
   & .hello-header,
   & .page-header { margin-bottom: 14px; font-size: 26px; }
 }
-
-body.business .box { padding: 16px; }
 
 /* ---------- the tab bar ---------- */
 
@@ -99,8 +97,6 @@ body.business .box { padding: 16px; }
 .tabs .ink { fill: #2f2c37; }
 /* lift the dark drawings off a dark bar, same as the social icons */
 body.dark .tabs .ink { fill: #5b5869; }
-body.business .tab svg { filter: grayscale(1); }
-body.business .tab-menu svg { filter: none; }
 
 .tab-menu path {
   fill: var(--link-color);
@@ -161,19 +157,19 @@ body.business .tab-menu svg { filter: none; }
 .menu-open aside { visibility: visible; transform: none; transition: transform 0.28s cubic-bezier(0.2, 1.05, 0.4, 1); }
 
 aside .box { margin-bottom: 18px; }
-body:not(.business) aside .box { margin-bottom: 21px; padding: 15px; }
+:root body aside .box { margin-bottom: 21px; padding: 15px; }
 
 /* theme: the name and the picker on one line */
 .theme-box { display: flex; align-items: center; gap: 15px; }
 .theme-box .theme-select { flex: 1; min-height: 44px; font-size: 16px; } /* under 16px an iphone zooms in on it */
 .sidebar-section.theme-box h3,
-body:not(.business) .sidebar-section.theme-box h3 { margin: 0; padding: 0; border: 0; background: none; }
-body:not(.business) .theme-box .theme-select { background-position: right 12px top 17px, right 15px top 20px, right 18px top 23px, 0 0; }
+:root body .sidebar-section.theme-box h3 { margin: 0; padding: 0; border: 0; background: none; }
+:root body .theme-box .theme-select { background-position: right 12px top 17px, right 15px top 20px, right 18px top 23px, 0 0; }
 
 /* pages: big tiles, two across */
 .nav-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 .nav-box h3 { grid-column: 1 / -1; }
-body:not(.business) .nav-box h3 { margin: -15px -15px 0; }
+:root body .nav-box h3 { margin: -15px -15px 0; }
 .nav-box .nav-group { display: contents; }
 .nav-box .nav-header { display: none; }
 .nav-box .nav-link { display: flex; align-items: center; justify-content: center; min-height: 44px; }
@@ -181,14 +177,14 @@ body:not(.business) .nav-box h3 { margin: -15px -15px 0; }
 .nav-box .socials { grid-column: 1 / -1; justify-content: space-between; padding: 3px 0 0; }
 .nav-box .socials a { width: 48px; height: 48px; }
 
-body:not(.business) .nav-box .nav-link {
+:root body .nav-box .nav-link {
   margin: 0;
   padding: 0 6px;
   background: color-mix(in srgb, var(--box-bg) 60%, var(--hi));
   box-shadow: var(--tag), inset 0 3px var(--hi);
 }
-body:not(.business) .nav-box .nav-link[aria-current="page"] { background: var(--band); }
-body:not(.business) .nav-box .nav-link:active { transform: translateY(2px); }
+:root body .nav-box .nav-link[aria-current="page"] { background: var(--band); }
+:root body .nav-box .nav-link:active { transform: translateY(2px); }
 
 /* the three little buttons in a row */
 .sidebar-section:has(.buttons-grid) h3 { display: none; }
@@ -197,14 +193,14 @@ body:not(.business) .nav-box .nav-link:active { transform: translateY(2px); }
 /* the case study's contents list */
 .js aside .toc { position: relative; top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
 .toc h3 { grid-column: 1 / -1; }
-body:not(.business) .toc h3 { margin: -15px -15px 9px; }
+:root body .toc h3 { margin: -15px -15px 9px; }
 .toc a { display: flex; align-items: center; min-height: 40px; }
 
 /* ---------- the "designed for desktop" notice ---------- */
 
 .mobile-modal { background-image: var(--grain); font-size: 15px; }
 .mobile-modal button { min-height: 46px; padding: 8px 20px; font-size: 15px; }
-body:not(.business) .mobile-modal {
+:root body .mobile-modal {
   border: 0;
   box-shadow: var(--outline), inset 0 3px var(--hi), inset 3px 0 var(--hi), inset 0 -3px var(--lo), inset -3px 0 var(--lo), 6px 6px 0 var(--cast);
 }
@@ -214,21 +210,21 @@ body:not(.business) .mobile-modal {
 .guy-nook { position: relative; flex: none; display: block; }
 
 /* the intro line with him next to it, on top of whatever comes next */
-body:not(.business) .lead { display: flex; align-items: flex-end; gap: 12px; }
-body:not(.business) .lead .page-desc { flex: 1; min-width: 0; align-self: center; margin: 0 0 18px; }
+:root body .lead { display: flex; align-items: flex-end; gap: 12px; }
+:root body .lead .page-desc { flex: 1; min-width: 0; align-self: center; margin: 0 0 18px; }
 .guy-nook--sit { width: 40%; max-width: 160px; aspect-ratio: 528 / 866; }
 .guy-nook--walk { width: 31%; max-width: 130px; aspect-ratio: 536 / 1130; }
 
 /* apps: asleep against the note, so it has to be as tall as he is */
 .guy-nook--nap { width: 35%; max-width: 140px; aspect-ratio: 542 / 926; margin-left: -11px; }
-body:not(.business) .lead:has(.guy-nook--nap) {
+:root body .lead:has(.guy-nook--nap) {
   isolation: isolate;
   align-items: flex-end;
   margin-bottom: 9px;
   background: linear-gradient(var(--lo), var(--lo)) left bottom / 100% 3px no-repeat;
   padding: 3px 0 3px 3px;
 }
-body:not(.business) .lead:has(.guy-nook--nap) .page-desc {
+:root body .lead:has(.guy-nook--nap) .page-desc {
   position: relative;
   z-index: 1;
   align-self: stretch;
@@ -263,8 +259,8 @@ body .bottom-split .box > h3 { margin-bottom: 0; }
 .np-seek { position: relative; height: 44px; border: 0; border-radius: 0; background: none; overflow: visible; }
 .np-seek::before { content: ''; position: absolute; inset: 17px 3px; background: var(--select-bg); }
 .np-seek-fill { position: relative; top: 17px; left: 3px; height: 10px; max-width: calc(100% - 6px); }
-body:not(.business) .np-seek { box-shadow: none; }
-body:not(.business) .np-seek::before { box-shadow: var(--outline); }
+:root body .np-seek { box-shadow: none; }
+:root body .np-seek::before { box-shadow: var(--outline); }
 
 /* ---------- song of the day ---------- */
 
@@ -279,20 +275,19 @@ body:not(.business) .np-seek::before { box-shadow: var(--outline); }
 
 .about-header { display: block; text-align: left; }
 .about-bio { margin: 18px 0 0; font-size: 15px; }
-body.business .about-photo-frame { display: block; width: fit-content; margin: 0 auto; }
 
 /* leaning on the photo */
-body:not(.business) .about-header { display: grid; grid-template-columns: min(56%, 205px) minmax(0, 1fr); gap: 0; align-items: end; isolation: isolate; }
-body:not(.business) .about-header .about-bio { grid-column: 1 / -1; }
-body:not(.business) .about-photo-frame { z-index: 1; display: block; margin-left: 3px; }
-body:not(.business) .about-photo { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+:root body .about-header { display: grid; grid-template-columns: min(56%, 205px) minmax(0, 1fr); gap: 0; align-items: end; isolation: isolate; }
+:root body .about-header .about-bio { grid-column: 1 / -1; }
+:root body .about-photo-frame { z-index: 1; display: block; margin-left: 3px; }
+:root body .about-photo { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 3 / 4; }
 .guy-nook--lean { width: min(87%, 139px); aspect-ratio: 528 / 1120; margin: 0 0 -5px 1px; }
 
 .contact-email { min-height: 44px; }
 
 .fav-head { flex-wrap: wrap; align-items: center; padding-bottom: 12px; }
 .fav-tabs { gap: 12px; padding: 3px; }
-body:not(.business) .fav-tabs { padding-bottom: 6px; }
+:root body .fav-tabs { padding-bottom: 6px; }
 .fav-tab { min-height: 42px; padding: 0 12px; font-size: 13px; }
 
 .fav-case { padding: 27px 24px 15px; }
@@ -373,16 +368,14 @@ body .container .portfolio-img-row .portfolio-img {
   scroll-snap-align: start;
 }
 body .container .portfolio-img-row .portfolio-img:only-child { width: 100%; height: auto; }
-body.business .portfolio-item--case { overflow: clip; }
 
 .portfolio-links { display: flex; flex-wrap: wrap; gap: 15px; margin: 6px 3px 6px; }
 .portfolio-links a { display: inline-flex; align-items: center; min-height: 38px; margin: 0; padding: 0 14px; border: 0; font-size: 14px; }
-body:not(.business) .portfolio-links a { background: color-mix(in srgb, var(--box-bg) 60%, var(--hi)); box-shadow: var(--tag), inset 0 3px var(--hi), 3px 6px 0 color-mix(in srgb, var(--cast) 50%, transparent); }
-body.business .portfolio-links a { padding: 0 14px; border: 1px solid var(--border-color); border-radius: 8px; }
+:root body .portfolio-links a { background: color-mix(in srgb, var(--box-bg) 60%, var(--hi)); box-shadow: var(--tag), inset 0 3px var(--hi), 3px 6px 0 color-mix(in srgb, var(--cast) 50%, transparent); }
 .portfolio-links a:active { transform: translateY(2px); }
 
 .case-cta { display: block; margin-top: 9px; padding: 11px 12px; text-align: center; font-size: 15px; }
-body:not(.business) .case-tag { margin-bottom: 9px; }
+:root body .case-tag { margin-bottom: 9px; }
 
 .lightbox-overlay { padding: 12px; }
 
@@ -433,8 +426,7 @@ body:not(.business) .case-tag { margin-bottom: 9px; }
   box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
   transform: translateX(-50%) rotate(-1deg);
 }
-body:not(.business) .resume-paper { box-shadow: var(--outline), 3px 6px 0 var(--cast); }
-body.business .resume-paper { border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+:root body .resume-paper { box-shadow: var(--outline), 3px 6px 0 var(--cast); }
 
 .resume-download { padding: 13px 10px; }
 
@@ -466,8 +458,8 @@ body.business .resume-paper { border: 1px solid var(--border-color); border-radi
 /* ---------- fingers don't hover: a tap would leave these stuck halfway up ---------- */
 
 @media (hover: none) {
-  body:not(.business) :is(.portfolio-item--case, .edc-card):hover,
-  body:not(.business) .portfolio-img-row .portfolio-img:hover,
+  :root body :is(.portfolio-item--case, .edc-card):hover,
+  :root body .portfolio-img-row .portfolio-img:hover,
   .app-shots .shot:hover img { transform: none; }
   .resume-paper:active,
   .portfolio-img:active,
