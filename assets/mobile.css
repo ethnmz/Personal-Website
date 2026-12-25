@@ -377,6 +377,9 @@ body .container .portfolio-img-row .portfolio-img:only-child { width: 100%; heig
 .case-cta { display: block; margin-top: 9px; padding: 11px 12px; text-align: center; font-size: 15px; }
 :root body .case-tag { margin-bottom: 9px; }
 
+.filters { margin-top: 15px; }
+.filter { min-height: 40px; padding: 0 11px; font-size: 13px; }
+
 .lightbox-overlay { padding: 12px; }
 
 /* ---------- the case study ---------- */

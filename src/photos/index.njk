@@ -1,0 +1,100 @@
+---
+title: "ethnmz &mdash; photos"
+---
+{% extends "layouts/page.njk" %}
+{% block pageStyle %}{% raw %}
+      h1, h2, h3 {
+        font-family: var(--header-font);
+        color: var(--link-color);
+        margin-top: 0;
+        text-align: center;
+      }
+
+      .top-header {
+        max-width: 900px;
+        margin: 0 auto 20px auto;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .path-bar { font-size: 0.9em; }
+
+      .page-header {
+        font-size: 2em;
+        text-align: left;
+        margin-bottom: 15px;
+      }
+
+      .albums {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px 18px;
+        padding: 9px 3px 6px;
+      }
+
+      .album {
+        display: block;
+        color: var(--link-color);
+        text-align: center;
+        text-decoration: none;
+        border: 0 !important; /* no link underline */
+        cursor: var(--cursor-pointer);
+      }
+
+      .album strong { display: block; margin-top: 21px; }
+      .album small { display: block; color: var(--text-color); font-size: 12px; white-space: nowrap; opacity: 0.8; }
+
+      /* the same pixel edge as the site's boxes */
+      .print {
+        display: block;
+        box-shadow: 0 -3px var(--edge), 0 3px var(--edge), -3px 0 var(--edge), 3px 0 var(--edge), 3px 6px 0 var(--cast);
+      }
+
+      .print img {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: var(--status-bg);
+      }
+
+      /* a little stack: the first photo on top, two more behind it */
+      .pile { position: relative; display: block; margin: 0 12px 12px 0; isolation: isolate; }
+      .pile .print { box-sizing: border-box; aspect-ratio: 1; }
+      .pile .print img { height: 100%; object-fit: cover; }
+      .pile .print + .print { position: absolute; inset: 0; z-index: -1; transform: translate(6px, 6px); transition: transform 0.12s steps(3); }
+      .pile .print + .print + .print { z-index: -2; transform: translate(12px, 12px); }
+      .album:hover .print + .print { transform: translate(9px, 9px); }
+      .album:hover .print + .print + .print { transform: translate(18px, 18px); }
+      .album:focus-visible { outline: 3px solid var(--link-color); outline-offset: 6px; }
+
+      @media (max-width: 700px) {
+        .albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pile .print { transition: none !important; }
+      }
+{% endraw %}{% endblock %}
+{% block main %}      <main>
+
+        <div class="box path-bar">
+          <strong>photos</strong>
+        </div>
+
+        <div class="box">
+          <h1 class="page-header">photos</h1>
+
+          <div class="albums">
+{% for s in photos %}            <a href="/photos/{{ s.id }}/" class="album">
+              <span class="pile">
+{% for p in s.photos %}{% if loop.index <= 3 %}                <span class="print"><img src="{{ p.small }}" alt=""></span>
+{% endif %}{% endfor %}              </span>
+              <strong>{{ s.name }}</strong>
+              <small>{{ s.when }} &middot; {{ s.photos.length }} photos</small>
+            </a>
+{% endfor %}          </div>
+        </div>
+
+      </main>
+
+{% endblock %}

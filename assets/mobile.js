@@ -90,6 +90,7 @@
   }
   trim();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(trim);
+  window.addEventListener('resize', trim); // the portfolio filter sends this too, for projects it brings back
 
   /* ---------- the browser's own bar ---------- */
 

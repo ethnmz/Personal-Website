@@ -120,7 +120,7 @@ body.dark {
   }
 
   /* buttons you can actually press */
-  & :is(.np-btn, .fav-tab, .case-cta, .resume-download, .copy-btn, .mobile-modal button) {
+  & :is(.np-btn, .fav-tab, .filter, .case-cta, .resume-download, .copy-btn, .mobile-modal button) {
     border: 0;
     border-radius: 0;
     text-decoration: none;
@@ -128,8 +128,8 @@ body.dark {
     transition: transform 0.08s steps(2);
   }
 
-  & :is(.np-btn, .fav-tab, .case-cta, .resume-download, .copy-btn):hover { filter: brightness(1.05); }
-  & :is(.np-btn, .fav-tab, .case-cta, .resume-download, .copy-btn):active { transform: translateY(3px); }
+  & :is(.np-btn, .fav-tab, .filter, .case-cta, .resume-download, .copy-btn):hover { filter: brightness(1.05); }
+  & :is(.np-btn, .fav-tab, .filter, .case-cta, .resume-download, .copy-btn):active { transform: translateY(3px); }
   & .fav-tabs { gap: 12px; padding-bottom: 9px; }
   & .np-seek { border: 0; box-shadow: var(--outline); }
 
@@ -235,5 +235,6 @@ body.dark {
   .portfolio-img,
   .np-btn,
   .fav-tab,
+  .filter,
   .case-cta { transition: none !important; }
 }
