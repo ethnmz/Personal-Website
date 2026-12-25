@@ -60,7 +60,8 @@ title: "ethnmz &mdash; photos"
       /* a little stack: the first photo on top, two more behind it */
       .pile { position: relative; display: block; margin: 0 12px 12px 0; isolation: isolate; }
       .pile .print { box-sizing: border-box; aspect-ratio: 1; }
-      .pile .print img { height: 100%; object-fit: cover; }
+      .pile .print img { height: 100%; object-fit: cover; image-rendering: pixelated; }
+      .lock { position: absolute; inset: 0; width: 44px; margin: auto; fill: #fff; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35)); }
       .pile .print + .print { position: absolute; inset: 0; z-index: -1; transform: translate(6px, 6px); transition: transform 0.12s steps(3); }
       .pile .print + .print + .print { z-index: -2; transform: translate(12px, 12px); }
       .album:hover .print + .print { transform: translate(9px, 9px); }
@@ -87,10 +88,11 @@ title: "ethnmz &mdash; photos"
           <div class="albums">
 {% for s in photos %}            <a href="/photos/{{ s.id }}/" class="album">
               <span class="pile">
-{% for p in s.photos %}{% if loop.index <= 3 %}                <span class="print"><img src="{{ p.small }}" alt=""></span>
-{% endif %}{% endfor %}              </span>
+{% for c in s.cover %}                <span class="print"><img src="{{ c }}" alt=""></span>
+{% endfor %}                <svg class="lock" viewBox="0 0 11 13" aria-hidden="true"><path d="M3 1h5v1h1v4h1v6H1V6h1V2h1zM4 2v1H3v3h5V3H7V2zM5 8v2h1V8z" fill-rule="evenodd"/></svg>
+              </span>
               <strong>{{ s.name }}</strong>
-              <small>{{ s.when }} &middot; {{ s.photos.length }} photos</small>
+              <small>{{ s.when }} &middot; {{ s.count }} photos</small>
             </a>
 {% endfor %}          </div>
         </div>

@@ -40,16 +40,52 @@ eleventyComputed:
       .back { display: inline-block; margin-bottom: 12px; font-size: 0.9em; }
 
       /* the collage: every photo keeps its own shape */
+      .unlock { max-width: 330px; margin: 21px auto 15px; text-align: center; }
+      .unlock[hidden], .collage[hidden] { display: none; }
+      .unlock label { display: block; margin-bottom: 15px; }
+      .unlock div { display: flex; gap: 12px; }
+
+      .unlock input {
+        flex: 1;
+        min-width: 0;
+        min-height: 40px;
+        box-sizing: border-box;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 0;
+        background: var(--hi);
+        color: var(--text-color);
+        font: 16px var(--body-font);
+        box-shadow: var(--outline);
+      }
+
+      .unlock input:focus { outline: 3px solid var(--link-color); outline-offset: 3px; }
+
+      .unlock button {
+        padding: 0 15px;
+        background: var(--link-color);
+        color: var(--box-bg);
+        font: bold 14px var(--body-font);
+        cursor: var(--cursor-pointer);
+      }
+
+      .unlock p { min-height: 1.4em; margin: 15px 0 0; font-size: 0.9em; }
+      .unlock.no div { animation: no 0.24s steps(6); }
+      @keyframes no { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+      @media (prefers-reduced-motion: reduce) { .unlock.no div { animation: none; } }
+
       .collage {
         columns: 3;
         column-gap: 9px;
         margin: 0 -3px -9px;
       }
 
-      .collage a {
+      .collage button {
         display: block;
         margin-bottom: 6px;
+        width: 100%;
         padding: 3px 3px 6px;
+        background: none;
         break-inside: avoid;
         border: 0 !important; /* no link underline */
         cursor: var(--cursor-zoom-in);
@@ -68,8 +104,8 @@ eleventyComputed:
         background: var(--status-bg);
       }
 
-      .collage a:hover img { filter: brightness(1.07); }
-      .collage a:focus-visible { outline: 3px solid var(--link-color); outline-offset: -1px; }
+      .collage button:hover img { filter: brightness(1.07); }
+      .collage button:focus-visible { outline: 3px solid var(--link-color); outline-offset: -1px; }
 
       @media (max-width: 700px) {
         .collage { columns: 2; }
@@ -147,9 +183,17 @@ eleventyComputed:
           <h1 class="page-header">{{ s.name }} <span>{{ s.when }}</span></h1>
           <a href="/photos/" class="back">&larr; all semesters</a>
 
-          <div class="collage">
-{% for p in s.photos %}            <a href="{{ p.src }}"><span class="print"><img src="{{ p.small }}" width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt or 'photo from ' + s.when }}" loading="lazy"></span></a>
-{% endfor %}          </div>
+          <form class="unlock" data-album="{{ s.id }}" data-salt="{{ s.salt }}" data-rounds="{{ s.rounds }}">
+            <label for="password">this one's locked. what's the password?</label>
+            <div>
+              <input id="password" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+              <button type="submit" class="copy-btn">open</button>
+            </div>
+            <p role="status"></p>
+            <noscript><p>the photos need JavaScript turned on.</p></noscript>
+          </form>
+
+          <div class="collage" hidden></div>
         </div>
 
       </main>
@@ -164,29 +208,98 @@ eleventyComputed:
     </dialog>
 
 {% endraw %}{% endblock %}
-{% block scriptBefore %}{% raw %}      (function () {
-        var links = Array.prototype.slice.call(document.querySelectorAll('.collage a'));
+{% block scriptBefore %}{% raw %}      // the photos are encrypted files. the password makes the key that opens them, so there's no password in here to find
+      (function () {
+        var form = document.querySelector('.unlock'), field = form.querySelector('input'), says = form.querySelector('p');
+        var collage = document.querySelector('.collage'), folder = '/media/photos/' + form.dataset.album + '/', saved = 'album-' + form.dataset.album;
         var viewer = document.querySelector('.viewer'), img = viewer.querySelector('img'), count = viewer.querySelector('p');
-        var at = 0, down = null;
-        if (!viewer.showModal) return; // very old browsers just follow the link to the photo
+        var photos = [], links = [], key, at = 0, down = null, busy = false;
 
-        function show(i) {
-          at = (i + links.length) % links.length;
-          img.removeAttribute('src'); // don't leave the last photo up while the next one loads
-          img.src = links[at].href;
-          img.alt = links[at].querySelector('img').alt;
-          count.textContent = (at + 1) + ' / ' + links.length;
-          new Image().src = links[(at + 1) % links.length].href;
+        function bytes(hex) { return new Uint8Array(hex.match(/../g).map(function (h) { return parseInt(h, 16); })); }
+
+        async function makeKey(word) {
+          var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+          return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(form.dataset.salt), iterations: +form.dataset.rounds }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
         }
 
-        links.forEach(function (a, i) {
-          a.addEventListener('click', function (e) {
-            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-            e.preventDefault();
-            show(i);
-            viewer.showModal();
+        async function get(name) {
+          var r = await fetch(folder + name + '.bin');
+          if (!r.ok) throw new Error('offline');
+          return r.arrayBuffer();
+        }
+
+        function open(data) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, key, data.slice(12)); }
+        async function picture(name) { return URL.createObjectURL(new Blob([await open(await get(name))], { type: 'image/webp' })); }
+        function big(p) { return p.big = p.big || picture(p.file).catch(function (e) { p.big = null; throw e; }); }
+
+        async function unlock(k) {
+          var list = await get('list');
+          key = k;
+          photos = JSON.parse(new TextDecoder().decode(await open(list))); // fails here if the password is wrong
+          form.hidden = true;
+          collage.hidden = false;
+          var near = new IntersectionObserver(function (seen) {
+            seen.forEach(function (s) {
+              if (!s.isIntersecting) return;
+              near.unobserve(s.target);
+              var i = s.target;
+              picture(photos[i.dataset.at].file + '-s').then(function (url) { i.src = url; });
+            });
+          }, { rootMargin: '600px' });
+          links = photos.map(function (p, i) {
+            var b = document.createElement('button'), frame = document.createElement('span'), im = document.createElement('img');
+            b.type = 'button';
+            frame.className = 'print';
+            im.width = p.w;
+            im.height = p.h;
+            im.alt = p.alt || 'photo';
+            im.dataset.at = i;
+            im.style.aspectRatio = p.w + ' / ' + p.h;
+            frame.appendChild(im);
+            b.appendChild(frame);
+            b.addEventListener('click', function () { show(i); viewer.showModal(); });
+            collage.appendChild(b);
+            near.observe(im);
+            return b;
           });
+        }
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (busy) return;
+          busy = true;
+          form.classList.remove('no');
+          says.textContent = 'opening...';
+          try {
+            var k = await makeKey(field.value);
+            await unlock(k);
+            // stays open until this tab is closed
+            try { sessionStorage.setItem(saved, JSON.stringify(await crypto.subtle.exportKey('jwk', k))); } catch (err) {}
+            links[0].focus({ preventScroll: true });
+          } catch (err) {
+            says.textContent = err.name === 'OperationError' ? 'nope, try again' : 'that didn\'t load. check your internet and try again';
+            form.classList.add('no');
+            field.select();
+          }
+          busy = false;
         });
+
+        (async function () {
+          try {
+            var k = JSON.parse(sessionStorage.getItem(saved));
+            if (k) await unlock(await crypto.subtle.importKey('jwk', k, 'AES-GCM', true, ['decrypt']));
+          } catch (err) {}
+        })();
+
+        function show(i) {
+          at = (i + photos.length) % photos.length;
+          var p = photos[at];
+          img.removeAttribute('src'); // don't leave the last photo up while the next one loads
+          img.alt = p.alt || 'photo';
+          count.textContent = (at + 1) + ' / ' + photos.length;
+          big(p).then(function (url) { if (photos[at] === p) img.src = url; }, function () { if (photos[at] === p) count.textContent = 'that one didn\'t load'; });
+          big(photos[(at + 1) % photos.length]).catch(function () {});
+        }
 
         viewer.addEventListener('click', function (e) {
           if (e.target.className === 'prev') show(at - 1);
