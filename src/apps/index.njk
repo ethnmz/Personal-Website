@@ -224,10 +224,10 @@ title: "ethnmz &mdash; daily apps"
               <h2 class="app-name">{{ app.name | safe }}</h2>
               <p class="app-tags">[{{ app.tags | join("] [") | safe }}]</p>
               <p>{{ app.about | safe }}</p>
-              <div class="app-shots">
+{% if app.shots.length %}              <div class="app-shots">
 {% for s in app.shots %}{% set small = s.src | smallCopy %}                <button type="button" class="shot"><img src="{{ s.src }}"{{ s.src | forPhones(310) | safe }}{% if small %} style="--ratio: {{ small.width }} / {{ small.height }}"{% endif %} alt="{{ s.alt | safe }}" loading="lazy"></button>
 {% endfor %}              </div>
-            </div>
+{% endif %}            </div>
           </article>
 {% endfor %}{% raw %}        </div>
 

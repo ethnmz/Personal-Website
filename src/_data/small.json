@@ -495,6 +495,70 @@
     "most": 960,
     "hash": "783458a01965"
   },
+  "/media/apps/t3code-1.jpg": {
+    "small": "/media/small/t3code-1.webp",
+    "width": 960,
+    "height": 603,
+    "full": 1383,
+    "most": 960,
+    "hash": "cb223a3ac011"
+  },
+  "/media/apps/t3code-2.jpg": {
+    "small": "/media/small/t3code-2.webp",
+    "width": 960,
+    "height": 603,
+    "full": 1383,
+    "most": 960,
+    "hash": "b67e8a9edd9e"
+  },
+  "/media/apps/openmausbot-1.jpg": {
+    "small": "/media/small/openmausbot-1.webp",
+    "width": 960,
+    "height": 603,
+    "full": 1383,
+    "most": 960,
+    "hash": "a9df9fb22315"
+  },
+  "/media/apps/openmausbot-2.jpg": {
+    "small": "/media/small/openmausbot-2.webp",
+    "width": 960,
+    "height": 603,
+    "full": 1600,
+    "most": 960,
+    "hash": "73204f7a431d"
+  },
+  "/media/apps/granola-1.jpg": {
+    "small": "/media/small/granola-1.webp",
+    "width": 960,
+    "height": 603,
+    "full": 1383,
+    "most": 960,
+    "hash": "a24db57a8ea6"
+  },
+  "/media/apps/granola-2.jpg": {
+    "small": "/media/small/granola-2.webp",
+    "width": 960,
+    "height": 603,
+    "full": 1383,
+    "most": 960,
+    "hash": "cb6420813d32"
+  },
+  "/media/apps/coldturkey-1.jpg": {
+    "small": "/media/small/coldturkey-1.webp",
+    "width": 960,
+    "height": 603,
+    "full": 1008,
+    "most": 960,
+    "hash": "523f46a92710"
+  },
+  "/media/apps/coldturkey-2.jpg": {
+    "small": "/media/small/coldturkey-2.webp",
+    "width": 960,
+    "height": 603,
+    "full": 1421,
+    "most": 960,
+    "hash": "1401cb88460f"
+  },
   "/media/resume.pdf": {
     "small": "/media/small/resume.webp",
     "width": 1020,

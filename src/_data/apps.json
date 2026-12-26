@@ -104,5 +104,89 @@
         "alt": "the LeetRoom Lessons gallery in the TAMU ColorStack Notion"
       }
     ]
+  },
+  {
+    "id": "t3code",
+    "name": "t3 code",
+    "brand": "#0b0b0c",
+    "icon": "/media/apps/icon-t3code.jpg",
+    "tags": [
+      "coding",
+      "ai agents"
+    ],
+    "about": "Where I run my coding agents, mostly Claude Code. All my projects sit in one sidebar, so I can see what&rsquo;s still working and jump between them.",
+    "shots": [
+      {
+        "src": "/media/apps/t3code-1.jpg",
+        "alt": "T3 Code on a computer and a phone, with coding tasks in the sidebar and a finished one open"
+      },
+      {
+        "src": "/media/apps/t3code-2.jpg",
+        "alt": "the T3 Code usage page with a chart of the tokens I used in a week, dollar amounts blurred"
+      }
+    ]
+  },
+  {
+    "id": "openmausbot",
+    "name": "openmausbot",
+    "brand": "#0b0b0c",
+    "icon": "/media/apps/icon-openmausbot.jpg",
+    "tags": [
+      "ai bots",
+      "open source"
+    ],
+    "about": "A chat app where every contact is an AI bot. I have a different one for each part of my life, and I message them like I would a person.",
+    "shots": [
+      {
+        "src": "/media/apps/openmausbot-1.jpg",
+        "alt": "my OpenMausBot with a list of bots on the left and a chat open, names and messages blurred"
+      },
+      {
+        "src": "/media/apps/openmausbot-2.jpg",
+        "alt": "the OpenMausBot apps page with Gmail, GitHub, Google Calendar, Notion and Slack connected, bot and account names blurred"
+      }
+    ]
+  },
+  {
+    "id": "granola",
+    "name": "granola",
+    "brand": "#b1c147",
+    "icon": "/media/apps/icon-granola.jpg",
+    "tags": [
+      "meeting notes",
+      "ai"
+    ],
+    "about": "My notepad for meetings. It listens while I talk and turns everything into clean notes after, so I can actually pay attention. I mostly use it for ColorStack and Figma Campus Leader meetings.",
+    "shots": [
+      {
+        "src": "/media/apps/granola-1.jpg",
+        "alt": "my Granola home screen with upcoming events and past meetings, titles blurred"
+      },
+      {
+        "src": "/media/apps/granola-2.jpg",
+        "alt": "Granola notes from a ColorStack meeting, with the notes blurred"
+      }
+    ]
+  },
+  {
+    "id": "coldturkey",
+    "name": "cold turkey blocker",
+    "brand": "#2e2e33",
+    "icon": "/media/apps/icon-coldturkey.jpg",
+    "tags": [
+      "focus",
+      "macbook"
+    ],
+    "about": "Blocks distracting websites and apps on my MacBook. I have my block lists set up already, so when I need to focus I just flip them on.",
+    "shots": [
+      {
+        "src": "/media/apps/coldturkey-1.jpg",
+        "alt": "an example Cold Turkey Blocker chart of time spent on websites each day"
+      },
+      {
+        "src": "/media/apps/coldturkey-2.jpg",
+        "alt": "the page Cold Turkey shows instead of a blocked site, saying this website is blocked"
+      }
+    ]
   }
 ]
