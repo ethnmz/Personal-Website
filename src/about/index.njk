@@ -328,7 +328,7 @@ title: "ethnmz &mdash; about"
 
           <div class="about-header">
             <div class="about-photo-frame">
-              <img src="/media/about-photo.jpg"{% endraw %}{{ "/media/about-photo.jpg" | forPhones(180) | safe }}{% raw %} class="about-photo" alt="photo of Ethan">
+              <img {% endraw %}{{ "/media/about-photo.jpg" | picture | safe }}{% raw %} class="about-photo" alt="photo of Ethan">
             </div>
             <div class="guy-nook guy-nook--lean" aria-hidden="true"></div>
             <p class="about-bio">
@@ -358,10 +358,10 @@ title: "ethnmz &mdash; about"
             </div>
             <div class="fav-case" id="fav-case" data-tab="albums">
 {% endraw %}              <div class="fav-panel fav-games" id="fav-games" role="tabpanel" aria-labelledby="fav-tab-games" data-label="{{ favorites.games | length }} games &middot; hover one" hidden>
-{% for c in favorites.games %}                <img src="{{ c.img }}"{{ c.img | forPhones(95) | safe }} class="fav-cover" alt="{{ c.alt | safe }}" style="--i: {{ loop.index0 }}" loading="lazy">
+{% for c in favorites.games %}                <img {{ c.img | picture | safe }} class="fav-cover" alt="{{ c.alt | safe }}" style="--i: {{ loop.index0 }}" loading="lazy">
 {% endfor %}{% raw %}              </div>
 {% endraw %}              <div class="fav-panel fav-albums" id="fav-albums" role="tabpanel" aria-labelledby="fav-tab-albums" data-label="{{ favorites.albums | length }} albums &middot; hover one">
-{% for c in favorites.albums %}                <img src="{{ c.img }}"{{ c.img | forPhones(95) | safe }} class="fav-cover" alt="{{ c.alt | safe }}" style="--i: {{ loop.index0 }}" loading="lazy">
+{% for c in favorites.albums %}                <img {{ c.img | picture | safe }} class="fav-cover" alt="{{ c.alt | safe }}" style="--i: {{ loop.index0 }}" loading="lazy">
 {% endfor %}{% raw %}              </div>
               <div class="fav-plaque" aria-hidden="true"></div>
             </div>

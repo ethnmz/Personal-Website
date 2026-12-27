@@ -5,7 +5,7 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve --port 8423",
-    "phone-images": "node scripts/phone-images.mjs",
+    "small-images": "node scripts/small-images.mjs",
     "photos": "python3 scripts/photos.py"
   },
   "devDependencies": {

@@ -377,10 +377,10 @@
   },
   "/media/colorstack-hero.png": {
     "small": "/media/small/colorstack-hero.webp",
-    "width": 960,
-    "height": 579,
+    "width": 1300,
+    "height": 784,
     "full": 1600,
-    "most": 960,
+    "most": 1300,
     "hash": "9df31124fff2"
   },
   "/media/bookeasy-logo.png": {

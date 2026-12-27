@@ -225,7 +225,7 @@ title: "ethnmz &mdash; daily apps"
               <p class="app-tags">[{{ app.tags | join("] [") | safe }}]</p>
               <p>{{ app.about | safe }}</p>
 {% if app.shots.length %}              <div class="app-shots">
-{% for s in app.shots %}{% set small = s.src | smallCopy %}                <button type="button" class="shot"><img src="{{ s.src }}"{{ s.src | forPhones(310) | safe }}{% if small %} style="--ratio: {{ small.width }} / {{ small.height }}"{% endif %} alt="{{ s.alt | safe }}" loading="lazy"></button>
+{% for s in app.shots %}{% set small = s.src | smallCopy %}                <button type="button" class="shot"><img {{ s.src | picture | safe }}{% if small %} style="--ratio: {{ small.width }} / {{ small.height }}"{% endif %} alt="{{ s.alt | safe }}" loading="lazy"></button>
 {% endfor %}              </div>
 {% endif %}            </div>
           </article>
@@ -251,8 +251,7 @@ title: "ethnmz &mdash; daily apps"
         function open(btn) {
           var img = btn.querySelector('img');
           opener = btn;
-          big.src = img.src;
-          big.alt = img.alt;
+          enlarge(img, big);
           box.hidden = false;
           closeBtn.focus();
         }

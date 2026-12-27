@@ -123,7 +123,7 @@ title: "ethnmz &mdash; edc"
 
           <div class="edc-grid">
 {% endraw %}{% for item in edc %}            <div class="edc-card">
-              <div class="edc-card-img"><img src="{{ item.img }}"{{ item.img | forPhones(130) | safe }} alt="{{ item.alt | safe }}"></div>
+              <div class="edc-card-img"><img {{ item.img | picture | safe }} alt="{{ item.alt | safe }}"></div>
               <span class="edc-name">{{ item.name | safe }}</span>
               <span class="edc-tags">[{{ item.tags | join("] [") | safe }}]</span>
             </div>

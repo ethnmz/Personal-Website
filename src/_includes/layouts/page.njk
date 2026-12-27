@@ -67,6 +67,23 @@
     </div>
 
 {% block overlays %}{% endblock %}    <script>
+      // shows an image big: its small copy right away, stretched to size, then the sharp original once it's here
+      function enlarge(from, big) {
+        var full = from.dataset.full || from.src;
+        big.alt = from.alt;
+        big.dataset.want = full;
+        if (from.dataset.full) big.srcset = from.src + ' ' + from.dataset.scale + 'x';
+        else big.removeAttribute('srcset');
+        if (!from.dataset.full) { big.src = full; return; }
+        var sharp = new Image();
+        sharp.onload = function () {
+          if (big.dataset.want !== full) return; // they've moved on to another one
+          big.src = full;
+          big.removeAttribute('srcset');
+        };
+        sharp.src = full;
+      }
+
 {% block scriptBefore %}{% endblock %}      (function () {
         var overlay = document.getElementById('mobile-modal-overlay');
         var dismissBtn = document.getElementById('mobile-modal-dismiss');

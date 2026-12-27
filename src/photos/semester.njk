@@ -232,8 +232,11 @@ eleventyComputed:
         async function picture(name) { return URL.createObjectURL(new Blob([await open(await get(name))], { type: 'image/webp' })); }
         function big(p) { return p.big = p.big || picture(p.file).catch(function (e) { p.big = null; throw e; }); }
 
+        // starts loading while they type the password
+        var early = get('list').catch(function () {});
+
         async function unlock(k) {
-          var list = await get('list');
+          var list = await early || await get('list');
           key = k;
           photos = JSON.parse(new TextDecoder().decode(await open(list))); // fails here if the password is wrong
           form.hidden = true;
@@ -294,10 +297,14 @@ eleventyComputed:
         function show(i) {
           at = (i + photos.length) % photos.length;
           var p = photos[at];
+          // the preview from the page goes up right away at full size, then the sharp one replaces it
+          var small = links[at].querySelector('img').src, fit = Math.min(1, 1800 / p.w, 1800 / p.h);
           img.removeAttribute('src'); // don't leave the last photo up while the next one loads
+          img.removeAttribute('srcset');
+          if (small) img.srcset = small + ' ' + (Math.min(1, 640 / p.w, 1600 / p.h) / fit).toFixed(4) + 'x';
           img.alt = p.alt || 'photo';
           count.textContent = (at + 1) + ' / ' + photos.length;
-          big(p).then(function (url) { if (photos[at] === p) img.src = url; }, function () { if (photos[at] === p) count.textContent = 'that one didn\'t load'; });
+          big(p).then(function (url) { if (photos[at] === p) { img.src = url; img.removeAttribute('srcset'); } }, function () { if (photos[at] === p) count.textContent = 'that one didn\'t load'; });
           big(photos[(at + 1) % photos.length]).catch(function () {});
         }
 
