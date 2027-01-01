@@ -45,12 +45,8 @@
 
       <aside id="menu">
 {% include "partials/sidebar.njk" %}{% block sidebarLast %}{% raw %}        <div class="box sidebar-section">
-          <h3>buttons</h3>
-          <div class="buttons-grid">
-            <img src="/media/music.gif" alt="music player button" style="width: 82px; height: auto;">
-            <img src="/media/ilikecomputer.png" alt="I like computer">
-            <img src="/media/ilovemusic.gif" alt="I love music">
-          </div>
+          <h3>visitors</h3>
+          <div class="visitors" role="img" aria-label="47 visitors"><span class="zero">0</span><span class="zero">0</span><span class="zero">0</span><span>4</span><span>7</span></div>
         </div>
 
 {% endraw %}{% endblock %}      </aside>
@@ -136,6 +132,7 @@
     <script src="/assets/avatar.js" defer></script>
     <script src="/assets/guy.js" defer></script>
     <script src="/assets/mobile.js" defer></script>
+    <script src="/assets/visitors.js" defer></script>
 {% block moreScripts %}{% endblock %}
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bdf4b1ba951e4b668c1fe5f697a97f86"}'></script>

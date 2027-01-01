@@ -230,13 +230,25 @@ body.dark .socials .ink-sh { fill: #494656; }
   .socials svg { transition: none; }
 }
 
-/* Buttons */
-.buttons-grid {
+/* Visitor counter: five little paper cards, same edges as the other boxes (colors from boxes.css) */
+.visitors {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 9px;
+  padding: 3px 0 6px;
 }
+.visitors span {
+  width: 21px;
+  padding: 3px 0;
+  background: color-mix(in srgb, var(--box-bg) 60%, var(--hi));
+  box-shadow: 0 -3px var(--border-color), 0 3px var(--border-color), -3px 0 var(--border-color), 3px 0 var(--border-color), inset 0 3px var(--hi), 3px 6px 0 color-mix(in srgb, var(--cast) 50%, transparent);
+  color: var(--link-color);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+.visitors .zero { color: color-mix(in srgb, var(--link-color) 40%, transparent); }
 
 /* Decorative waves at bottom left */
 .waves {

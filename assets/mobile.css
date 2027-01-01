@@ -186,10 +186,6 @@ aside .box { margin-bottom: 18px; }
 :root body .nav-box .nav-link[aria-current="page"] { background: var(--band); }
 :root body .nav-box .nav-link:active { transform: translateY(2px); }
 
-/* the three little buttons in a row */
-.sidebar-section:has(.buttons-grid) h3 { display: none; }
-.buttons-grid { flex-flow: row wrap; justify-content: center; gap: 9px; }
-
 /* the case study's contents list */
 .js aside .toc { position: relative; top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
 .toc h3 { grid-column: 1 / -1; }
